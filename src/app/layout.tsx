@@ -9,7 +9,13 @@ const geist = Geist({
   subsets: ["latin"],
 });
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://avansear.com";
+// Link previews need absolute URLs on the domain this deployment actually serves.
+// On Vercel, VERCEL_PROJECT_PRODUCTION_URL is this project's production domain (test.avansear.com for now).
+const baseUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://avansear.com");
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
