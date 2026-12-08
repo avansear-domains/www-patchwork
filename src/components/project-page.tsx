@@ -82,7 +82,7 @@ function BlockView({ b }: { b: Block }) {
       return (
         <blockquote className="max-w-3xl border-l-2 border-fg py-1 pl-5 text-lg leading-relaxed opacity-90">
           {b.text}
-          {b.by && <span className="mt-2 block text-sm opacity-70">— {b.by}</span>}
+          {b.by && <span className="mt-2 block text-sm opacity-70">{b.by}</span>}
         </blockquote>
       );
     case "list":
@@ -155,6 +155,9 @@ export function ProjectPage({ p }: { p: Project }) {
               {l.label}
             </a>
           ))}
+          <Link href={p.editHref ?? `/cms/p/${p.slug}`} aria-label="edit this page" title="edit this page" className="inline-flex size-11 items-center justify-center border border-dashed border-fg">
+            <span aria-hidden>✎</span>
+          </Link>
           <Link href="/work" className="inline-flex min-h-11 items-center bg-fg px-4.5 text-bg">
             all work
           </Link>

@@ -1,5 +1,6 @@
 // Types for portfolio projects; the list itself is in src/lib/projects.ts.
-// Images go in public/work/<slug>/ (exported from Figma with `bun run figma --out`, then cropped).
+// Images live in R2 under work/<slug>/ (see docs/hires.ts); src/content/media.json has their real sizes.
+import media from "@/content/media.json";
 
 export type Img = { src: string; w: number; h: number; alt: string };
 
@@ -14,11 +15,15 @@ export type Block =
   | { kind: "cards"; heading?: string; items: [title: string, text: string][] }
   | { kind: "section"; title: string }; // a small section heading, like "process"
 
+export const PROJECT_TYPES = ["design", "research", "brand", "game", "product", "writing", "photo", "made"] as const;
+export type ProjectType = (typeof PROJECT_TYPES)[number];
+export const BLOCK_KINDS = ["text", "image", "split", "gallery", "quote", "list", "cards", "section"] as const;
+
 export type Project = {
   slug: string;
   title: string;
   year: number;
-  type: "design" | "research" | "brand" | "game" | "product" | "writing";
+  type: ProjectType;
   depth: "case study" | "shelf";
   line: string; // the one sentence, used in the index and as the page intro
   cover: Img;
@@ -28,11 +33,14 @@ export type Project = {
   links?: { label: string; href: string }[];
   thanks?: string;
   locked?: { label: string; href: string }; // a password-locked extra (see /vault)
+  editHref?: string; // where the edit button goes; defaults to /cms/p/<slug>
 };
 
-export const img = (slug: string, file: string, w: number, h: number, alt: string): Img => ({
-  src: `/work/${slug}/${file}`,
-  w,
-  h,
-  alt,
-});
+const sizes = media as unknown as Record<string, [number, number]>;
+const base = process.env.R2_PUBLIC_URL ?? "";
+
+// w/h are a fallback; the exported size from media.json wins.
+export const img = (slug: string, file: string, w: number, h: number, alt: string): Img => {
+  const [mw, mh] = sizes[`${slug}/${file}`] ?? [w, h];
+  return { src: `${base}/work/${slug}/${file}`, w: mw, h: mh, alt };
+};

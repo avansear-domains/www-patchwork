@@ -11,6 +11,9 @@ export function Navbar() {
         <Link href="/work" className="text-sm">
           work
         </Link>
+        <Link href="/#index" className="text-sm">
+          index
+        </Link>
         <ThemeSwitcher />
       </div>
     </nav>

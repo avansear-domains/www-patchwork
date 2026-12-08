@@ -9,7 +9,7 @@ export const rmGuide: Project = {
   year: 2025,
   type: "writing",
   depth: "shelf",
-  line: "a handbook for codeday regional managers: how to run your own codeday, from the first idea to the day itself.",
+  line: "a handbook for codeday regional managers on running your own codeday. it never shipped, but i love the work that went into it.",
   cover: spread("ideas.webp", "the idea factory spread: brainstorming tips with a qr code"),
   meta: [
     ["for", "codeday"],
@@ -22,6 +22,7 @@ export const rmGuide: Project = {
       heading: "make it your flavor",
       body: [
         "regional managers run codeday in their own city, and most of them are doing it for the first time. the guide walks them through it in order: ideas, timeline, sponsors, the day before, the day of.",
+        "it never became a real thing. the project got cancelled and i stopped working on it, so it's very incomplete. i still love what's here.",
         "the tone is a friend who's done it before. it opens by telling rms to make codeday their own, and keeps coming back to one rule: the earlier you start, the easier it is to organize.",
       ],
     },
@@ -42,7 +43,7 @@ export const rmGuide: Project = {
       heading: "plus a poster",
       body: ["a fill-in-the-city poster template, so every rm can announce their codeday without starting from scratch."],
       img: i("poster.webp", 1131, 1600, "codeday {city} begins here poster template"),
-      imgW: 35,
+      imgW: 340,
     },
   ],
 };

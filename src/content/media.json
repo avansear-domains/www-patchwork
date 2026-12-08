@@ -1,0 +1,530 @@
+{
+ "byte-club/card.webp": [
+  2000,
+  2736
+ ],
+ "byte-club/logo.webp": [
+  3840,
+  2200
+ ],
+ "byte-club/site-1.webp": [
+  2631,
+  7667
+ ],
+ "byte-club/site-2.webp": [
+  2669,
+  7675
+ ],
+ "cdh-24/moodboard.webp": [
+  6092,
+  5507
+ ],
+ "cdh-24/palette.webp": [
+  3440,
+  652
+ ],
+ "cdh-24/post-1.webp": [
+  3840,
+  3840
+ ],
+ "cdh-24/post-2.webp": [
+  3840,
+  3840
+ ],
+ "cdh-24/post-3.webp": [
+  3840,
+  3840
+ ],
+ "cdk-24/badges.webp": [
+  3960,
+  4112
+ ],
+ "cdk-24/ducks.webp": [
+  7680,
+  941
+ ],
+ "cdk-24/light.webp": [
+  7680,
+  1146
+ ],
+ "cdk-24/logo.webp": [
+  1650,
+  1650
+ ],
+ "cdk-24/pfps.webp": [
+  1692,
+  659
+ ],
+ "cdk-24/stickers.webp": [
+  3876,
+  2396
+ ],
+ "cdk-24/tees.webp": [
+  3867,
+  5062
+ ],
+ "cdlko/back.webp": [
+  3832,
+  5423
+ ],
+ "cdlko/design.webp": [
+  3840,
+  3840
+ ],
+ "cdlko/front.webp": [
+  3832,
+  5423
+ ],
+ "cdlko/logo.webp": [
+  3835,
+  3835
+ ],
+ "cdlko/mock.webp": [
+  3820,
+  2729
+ ],
+ "cdlko/sticker-duck.webp": [
+  1841,
+  2702
+ ],
+ "cdlko/sticker-grass.webp": [
+  3980,
+  1824
+ ],
+ "cdlko/stickers.webp": [
+  3941,
+  2794
+ ],
+ "codeday-bottle/mockup.webp": [
+  5311,
+  2156
+ ],
+ "codeday-bottle/pattern-black.webp": [
+  3825,
+  2550
+ ],
+ "codeday-bottle/pattern-white.webp": [
+  3821,
+  2473
+ ],
+ "eeb-375/bark.webp": [
+  1700,
+  1646
+ ],
+ "eeb-375/cover.webp": [
+  1500,
+  938
+ ],
+ "eeb-375/journal.webp": [
+  1496,
+  2200
+ ],
+ "eeb-375/painting.webp": [
+  1432,
+  2200
+ ],
+ "eeb-375/slide-bye.webp": [
+  3849,
+  3174
+ ],
+ "eeb-375/slide-facts.webp": [
+  3849,
+  3174
+ ],
+ "eeb-375/slide-hi.webp": [
+  3849,
+  3174
+ ],
+ "eeb-375/slide-king.webp": [
+  3849,
+  3174
+ ],
+ "eeb-375/species.webp": [
+  2160,
+  3840
+ ],
+ "eeb-375/watercolor-1.webp": [
+  1646,
+  4000
+ ],
+ "eeb-375/watercolor-2.webp": [
+  2428,
+  3676
+ ],
+ "eeb-375/zine-back.webp": [
+  3844,
+  2487
+ ],
+ "eeb-375/zine-crossword.webp": [
+  1224,
+  1584
+ ],
+ "eeb-375/zine-pages.webp": [
+  3836,
+  5097
+ ],
+ "eeb-375/zine-prof.webp": [
+  3844,
+  2487
+ ],
+ "eeb-375/zine-student.webp": [
+  3844,
+  2487
+ ],
+ "eeb-375/zine-tree.webp": [
+  1224,
+  1584
+ ],
+ "glowrift/arrakeen.webp": [
+  3840,
+  2160
+ ],
+ "glowrift/atom.webp": [
+  3840,
+  2160
+ ],
+ "glowrift/carthage.webp": [
+  3840,
+  2160
+ ],
+ "glowrift/cover.webp": [
+  3840,
+  2160
+ ],
+ "glowrift/dalaran.webp": [
+  3840,
+  2160
+ ],
+ "glowrift/gameplay.webp": [
+  3840,
+  2160
+ ],
+ "glowrift/greenlight.webp": [
+  3840,
+  2160
+ ],
+ "glowrift/hud.webp": [
+  3840,
+  2160
+ ],
+ "glowrift/light.webp": [
+  3840,
+  2160
+ ],
+ "glowrift/mobs.webp": [
+  3840,
+  2160
+ ],
+ "glowrift/testing.webp": [
+  3840,
+  2160
+ ],
+ "glowrift/valen.webp": [
+  3840,
+  2160
+ ],
+ "glowrift/world.webp": [
+  3840,
+  2160
+ ],
+ "nuclear/colors.webp": [
+  3822,
+  6277
+ ],
+ "nuclear/cover.webp": [
+  3856,
+  2160
+ ],
+ "nuclear/landing.webp": [
+  2811,
+  5725
+ ],
+ "nuclear/logo-dark.webp": [
+  3844,
+  3844
+ ],
+ "nuclear/logo-light.webp": [
+  3844,
+  3844
+ ],
+ "nuclear/mobile.webp": [
+  3840,
+  6208
+ ],
+ "nuclear/modes.webp": [
+  3840,
+  4373
+ ],
+ "nuclear/onboarding.webp": [
+  3840,
+  2160
+ ],
+ "nuclear/plan.webp": [
+  3840,
+  3648
+ ],
+ "nuclear/screens.webp": [
+  3856,
+  2445
+ ],
+ "nuclear/sketch.webp": [
+  3840,
+  2160
+ ],
+ "nuclear/uix.webp": [
+  3858,
+  4732
+ ],
+ "nuclear/userflow.webp": [
+  4738,
+  2165
+ ],
+ "rm-guide/before.webp": [
+  4000,
+  2000
+ ],
+ "rm-guide/during.webp": [
+  4000,
+  2000
+ ],
+ "rm-guide/execution.webp": [
+  4000,
+  2000
+ ],
+ "rm-guide/ideas.webp": [
+  4000,
+  2000
+ ],
+ "rm-guide/poster.webp": [
+  2380,
+  3368
+ ],
+ "rm-guide/remember.webp": [
+  4000,
+  2000
+ ],
+ "rm-guide/sponsors.webp": [
+  4000,
+  2000
+ ],
+ "rm-guide/timeline.webp": [
+  4000,
+  2000
+ ],
+ "si-303/affinity.webp": [
+  3841,
+  3946
+ ],
+ "si-303/amtrak-issue.webp": [
+  3842,
+  4972
+ ],
+ "si-303/amtrak-summary.webp": [
+  3842,
+  4972
+ ],
+ "si-303/journey.webp": [
+  3833,
+  3437
+ ],
+ "si-303/persona.webp": [
+  3840,
+  2160
+ ],
+ "si-303/uniqlo.webp": [
+  3840,
+  2160
+ ],
+ "si-350/barrier.webp": [
+  3840,
+  2160
+ ],
+ "si-350/cover.webp": [
+  3840,
+  2160
+ ],
+ "si-350/diary.webp": [
+  3840,
+  2160
+ ],
+ "si-350/engagement.webp": [
+  3840,
+  2160
+ ],
+ "si-350/journey.webp": [
+  3840,
+  2160
+ ],
+ "si-350/not-reported.webp": [
+  3840,
+  2160
+ ],
+ "si-350/relevant.webp": [
+  3840,
+  2160
+ ],
+ "si-350/signs.webp": [
+  3840,
+  2160
+ ],
+ "si-350/surveys.webp": [
+  3840,
+  2160
+ ],
+ "si-350/updates.webp": [
+  3840,
+  2160
+ ],
+ "si-394/a1.webp": [
+  3840,
+  2160
+ ],
+ "si-394/a2.webp": [
+  3840,
+  2160
+ ],
+ "si-394/b1.webp": [
+  3840,
+  2160
+ ],
+ "si-394/b2.webp": [
+  3840,
+  2160
+ ],
+ "si-394/blockout.webp": [
+  3839,
+  2878
+ ],
+ "si-394/c1.webp": [
+  3840,
+  2160
+ ],
+ "si-394/c2.webp": [
+  3840,
+  2160
+ ],
+ "si-394/center-wire.webp": [
+  3839,
+  2878
+ ],
+ "si-394/comp.webp": [
+  2733,
+  4732
+ ],
+ "si-394/cover.webp": [
+  3840,
+  2800
+ ],
+ "si-394/driver-wire.webp": [
+  5464,
+  2048
+ ],
+ "si-394/jeep-cluster.webp": [
+  2924,
+  1600
+ ],
+ "si-394/research.webp": [
+  3840,
+  2160
+ ],
+ "si-394/style.webp": [
+  3840,
+  2160
+ ],
+ "si-394/trip.webp": [
+  7679,
+  1608
+ ],
+ "skybound/board-1.webp": [
+  3870,
+  3870
+ ],
+ "skybound/board-2.webp": [
+  3840,
+  3840
+ ],
+ "skybound/logo.webp": [
+  3840,
+  3840
+ ],
+ "skybound/rules.webp": [
+  3458,
+  7631
+ ],
+ "stardew-gur/comparisons.webp": [
+  3840,
+  2160
+ ],
+ "stardew-gur/cover.webp": [
+  3840,
+  2160
+ ],
+ "stardew-gur/discovery.webp": [
+  3840,
+  2160
+ ],
+ "stardew-gur/feedback.webp": [
+  3840,
+  2160
+ ],
+ "stardew-gur/hypothesis.webp": [
+  3840,
+  2160
+ ],
+ "stardew-gur/interaction.webp": [
+  3840,
+  2160
+ ],
+ "stardew-gur/playtests.webp": [
+  3840,
+  2160
+ ],
+ "stardew-gur/rec-context.webp": [
+  3840,
+  2160
+ ],
+ "stardew-gur/rec-npc.webp": [
+  3840,
+  2160
+ ],
+ "stardew-gur/rec-tooltips.webp": [
+  3840,
+  2160
+ ],
+ "um-gpt/crazy8.webp": [
+  2470,
+  6000
+ ],
+ "um-gpt/final.webp": [
+  7680,
+  1127
+ ],
+ "um-gpt/hero.webp": [
+  3840,
+  2160
+ ],
+ "um-gpt/landing.webp": [
+  3307,
+  4500
+ ],
+ "um-gpt/remote.webp": [
+  3168,
+  5472
+ ],
+ "um-gpt/spaces.webp": [
+  3840,
+  2304
+ ],
+ "um-gpt/test.webp": [
+  2380,
+  4600
+ ],
+ "um-gpt/todo.webp": [
+  3840,
+  2304
+ ],
+ "um-gpt/wire.webp": [
+  7680,
+  1665
+ ]
+}

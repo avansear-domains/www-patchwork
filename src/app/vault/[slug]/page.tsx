@@ -7,7 +7,7 @@ import { getProject } from "@/lib/projects";
 import { unlock } from "../actions";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "locked — avan", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "locked · avan", robots: { index: false, follow: false } };
 
 export default async function Vault({ params, searchParams }: PageProps<"/vault/[slug]">) {
   const { slug } = await params;

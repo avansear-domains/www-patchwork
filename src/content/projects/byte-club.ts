@@ -24,7 +24,7 @@ export const byteClub: Project = {
         "the look is loud on purpose: rainbow rings, chunky type, a different bright color for every section.",
       ],
       img: i("card.webp", 500, 684, "pink card: meet people, build projects, create communities"),
-      imgW: 35,
+      imgW: 300,
     },
     {
       kind: "gallery",

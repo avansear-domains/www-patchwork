@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { projects } from "@/lib/projects";
+import { getAllProjects } from "@/lib/project-store";
 
-export const metadata: Metadata = { title: "work — avan", description: "everything i've made, in one list." };
+export const metadata: Metadata = { title: "work · avan", description: "everything i've made, in one list." };
 
 // The index: every project, newest first. Each row is a picture and one sentence.
-export default function Work() {
+export const revalidate = 3600;
+
+export default async function Work() {
+  const projects = await getAllProjects();
   return (
     <main className="page flex flex-col gap-6 pt-6 pb-16">
       <div className="flex flex-wrap items-baseline justify-between gap-3">

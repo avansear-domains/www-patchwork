@@ -21,7 +21,7 @@ export const cdk24: Project = {
       heading: "the bridge",
       body: ["the logo draws the city's bridge with the letters of kolkata hanging from it, with the codeday heart on top."],
       img: i("logo.webp", 1200, 1200, "codeday kolkata logo: letters forming a bridge"),
-      imgW: 40,
+      imgW: 380,
     },
     { kind: "image", img: i("ducks.webp", 2000, 245, "a row of duck mascots in different poses"), caption: "the ducks" },
     {

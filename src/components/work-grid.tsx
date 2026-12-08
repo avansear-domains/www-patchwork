@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import NextLink from "next/link";
 import { useState } from "react";
 import { AudioPlayer } from "@/components/audio-player";
 import { ImageCarousel } from "@/components/image-carousel";
@@ -14,7 +15,7 @@ const chrome =
 
 const MUSIX_ID = "__musix";
 
-export function WorkGrid({ works, musix }: { works: Work[]; musix: { now: NowPlaying | null; songs: Song[] } }) {
+export function WorkGrid({ works, musix, pages = {} }: { works: Work[]; musix: { now: NowPlaying | null; songs: Song[] }; pages?: Record<string, string> }) {
   const [selected, setSelected] = useState<string | null>(null);
   const active = works.find((w) => w.id === selected);
   const player = useMusixPlayer(musix.now?.youtubeId ?? null);
@@ -71,9 +72,16 @@ export function WorkGrid({ works, musix }: { works: Work[]; musix: { now: NowPla
             ) : (
               <span />
             )}
-            <button type="button" aria-label="Close" onClick={() => setSelected(null)} className={chrome}>
-              <X className="size-5" />
-            </button>
+            <span className="flex gap-2">
+              {pages[active.id] && (
+                <NextLink href={pages[active.id]} className={`${chrome} w-auto px-3.5 text-sm`}>
+                  open the page
+                </NextLink>
+              )}
+              <button type="button" aria-label="Close" onClick={() => setSelected(null)} className={chrome}>
+                <X className="size-5" />
+              </button>
+            </span>
           </div>
           {active.media.type === "images" ? (
             <ImageCarousel items={active.media.items} title={active.title} description={active.description} />

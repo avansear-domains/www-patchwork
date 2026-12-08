@@ -154,13 +154,13 @@ function WorkForm({ works, work, slot: initialSlot }: { works: Work[]; work?: Wo
       </label>
 
       <label className="flex flex-col gap-1">
-        <span>Link <span className="opacity-60">(optional — e.g. https://avansear.com/unsplash)</span></span>
+        <span>Link <span className="opacity-60">(optional, e.g. https://avansear.com/unsplash)</span></span>
         <input name="link" type="url" defaultValue={work?.link ?? ""} className={input} />
       </label>
 
       <label className="flex flex-col gap-1">
         <span>
-          Description <span className="opacity-60">(optional — shown for the whole work; replaces per-image captions)</span>
+          Description <span className="opacity-60">(optional. shown for the whole work, replaces per-image captions)</span>
         </span>
         <textarea name="description" rows={3} value={description} onChange={(e) => setDescription(e.target.value)} className={input} />
         {description && hasCaptions && (
@@ -186,7 +186,7 @@ function WorkForm({ works, work, slot: initialSlot }: { works: Work[]; work?: Wo
       </div>
 
       <div className="flex flex-col gap-1">
-        <span>Thumbnail <span className="opacity-60">(optional — defaults to first image / cover)</span></span>
+        <span>Thumbnail <span className="opacity-60">(optional. defaults to the first image or cover)</span></span>
         {thumb && (
           <div className="relative size-20 border-2 border-fg">
             <Image src={thumb} alt="thumbnail" fill sizes="80px" className="object-cover" />

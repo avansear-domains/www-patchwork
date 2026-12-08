@@ -162,8 +162,8 @@ export async function syncSongs(): Promise<string[]> {
     const w = `week ${String(week).padStart(2, "0")}`;
     const youtubeId = await findYoutubeId(t.name, artist);
     const { error } = await db.from("musix_songs").insert({ week: w, song_name: t.name, artist, spotify_track_id: t.id, youtube_id: youtubeId });
-    if (error) { log.push(`Failed: ${t.name} — ${error.message}`); week--; continue; }
-    log.push(`Added ${w}: ${t.name} — ${artist}`);
+    if (error) { log.push(`Failed: ${t.name}: ${error.message}`); week--; continue; }
+    log.push(`Added ${w}: ${t.name} by ${artist}`);
     added++;
   }
   log.push(added ? `Added ${added} song(s)` : "No new songs");
