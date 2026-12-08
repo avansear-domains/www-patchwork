@@ -10,6 +10,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "figma": "bun scripts/figma-export.ts",
+    "vault": "bun scripts/vault-upload.ts",
     "preinstall": "bunx only-allow bun"
   },
   "dependencies": {

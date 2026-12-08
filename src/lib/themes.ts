@@ -8,9 +8,9 @@ export type Theme = {
 // Circles in the navbar render right-to-left in this order.
 export const themes: Theme[] = [
   { name: "noire", bg: "#0f0f0e", fg: "#f196e5" },
-  { name: "beach", bg: "#ffeff5", fg: "#1f7cff" },
-  { name: "rosie", bg: "#9e2b25", fg: "#fff8f0" },
-  { name: "peach", bg: "#FAD4C6", fg: "#EA481F" },
+  { name: "sage", bg: "#e8efdc", fg: "#285024" },
+  { name: "rosie", bg: "#9e2b25", fg: "#ffe8e4" },
+  { name: "peach", bg: "#FFF6EF", fg: "#C9380F" },
 ];
 
 export const defaultTheme = themes[0].name;

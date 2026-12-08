@@ -7,7 +7,12 @@ export function Navbar() {
       <Link href="/" className="font-medium">
         avansear
       </Link>
-      <ThemeSwitcher />
+      <div className="flex items-center gap-5">
+        <Link href="/work" className="text-sm">
+          work
+        </Link>
+        <ThemeSwitcher />
+      </div>
     </nav>
   );
 }
