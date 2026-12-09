@@ -4,7 +4,7 @@ export const addictionVideo: Project = {
   slug: "addiction-video",
   title: "addiction video",
   year: 2024,
-  type: "made",
+  type: "art",
   depth: "shelf",
   line: "a video about smartphones and how they're fucking humanity over, made for a class.",
   cover: img("addiction-video", "thumb.webp", 1280, 720, "a still from the addiction video"),

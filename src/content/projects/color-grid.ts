@@ -4,7 +4,7 @@ export const colorGrid: Project = {
   slug: "color-grid",
   title: "color grid",
   year: 2024,
-  type: "made",
+  type: "art",
   depth: "shelf",
   line: "a grid of colored pixels in a gradient, to show off hue shift. made for mel's color theory class.",
   cover: img("color-grid", "grid.webp", 1440, 1440, "a square grid of painted color swatches shifting in hue"),

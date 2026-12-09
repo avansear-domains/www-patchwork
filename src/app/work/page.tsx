@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "work · avan", description: "everyth
 export const revalidate = 3600;
 
 export default async function Work() {
-  const projects = await getAllProjects();
+  const projects = (await getAllProjects()).filter((p) => !p.unlisted);
   return (
     <main className="page flex flex-col gap-6 pt-6 pb-16">
       <div className="flex flex-wrap items-baseline justify-between gap-3">

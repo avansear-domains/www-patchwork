@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
   return {
     title: `${p.title} · avan`,
     description: p.line,
+    ...(p.unlisted ? { robots: { index: false, follow: false } } : {}),
     openGraph: { title: p.title, description: p.line, images },
     twitter: { card: "summary_large_image", title: p.title, description: p.line },
   };

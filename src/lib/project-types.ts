@@ -16,7 +16,7 @@ export type Block =
   | { kind: "video"; youtube: string; caption?: string } // a youtube video, by its id
   | { kind: "section"; title: string }; // a small section heading, like "process"
 
-export const PROJECT_TYPES = ["design", "research", "product", "memories", "made"] as const;
+export const PROJECT_TYPES = ["design", "research", "product", "memories", "art"] as const;
 export type ProjectType = (typeof PROJECT_TYPES)[number];
 export const BLOCK_KINDS = ["text", "image", "split", "gallery", "quote", "list", "cards", "video", "section"] as const;
 
@@ -35,6 +35,7 @@ export type Project = {
   thanks?: string;
   locked?: { label: string; href: string }; // a password-locked extra (see /vault)
   editHref?: string; // where the edit button goes; defaults to /cms/p/<slug>
+  unlisted?: boolean; // reachable by its link only: left out of /work and the sitemap, and not indexed
 };
 
 const sizes = media as unknown as Record<string, [number, number]>;

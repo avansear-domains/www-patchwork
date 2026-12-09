@@ -6,7 +6,7 @@ export const foamCore: Project = {
   slug: "foam-core",
   title: "foam core",
   year: 2024,
-  type: "made",
+  type: "art",
   depth: "shelf",
   line: "lego style blocks remade in foam core: seven identical stackable pieces. harder than i thought, but super fun.",
   cover: i("foam-1.webp", "white foam core blocks with pegs, stacked like legos"),

@@ -6,7 +6,7 @@ import { getWritings } from "@/lib/writings";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [projects, writings] = await Promise.all([getAllProjects(), getWritings()]);
+  const [projects, writings] = await Promise.all([getAllProjects().then((ps) => ps.filter((p) => !p.unlisted)), getWritings()]);
   const page = (path: string, priority: number, lastModified?: string): MetadataRoute.Sitemap[number] => ({
     url: `${SITE_URL}${path}`,
     lastModified: lastModified ? new Date(lastModified) : undefined,

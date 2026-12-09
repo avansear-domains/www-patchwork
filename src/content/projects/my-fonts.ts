@@ -14,6 +14,7 @@ export const myFonts: Project = {
   title: "my fonts",
   year: 2025,
   type: "design",
+  unlisted: true,
   depth: "shelf",
   line: "my favorite fonts lmao, y'all should use them too. click any of them to download.",
   cover: img("my-fonts", "cover.webp", 2000, 1250, "font specimens: albatross, pelicula, bristol, boxing, dark london, momo signature, terminal grotesque"),

@@ -4,7 +4,7 @@ export const randomMusicProject: Project = {
   slug: "random-music-project",
   title: "random music project",
   year: 2024,
-  type: "made",
+  type: "art",
   depth: "shelf",
   line: "a little music bit i made with python on earsketch, to fool around and learn it.",
   cover: img("random-music-project", "cover.webp", 2000, 1250, "colored clips on tracks, like a music sequencer"),

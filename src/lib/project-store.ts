@@ -22,7 +22,7 @@ export const WORK_TO_PROJECT: Record<string, string> = {
 // Index details for grid works that become their own entries. Anything not listed still shows up, with defaults.
 const WORK_META: Record<string, { slug: string; year: number; type: ProjectType; line?: string }> = {
   "01-series-one": { slug: "srinagar", year: 2026, type: "memories", line: "srinagar, j&k, in 2026: ze trip, and some codeday action <3" },
-  "02-series-two": { slug: "sculpture-sets", year: 2024, type: "made", line: "plaster moulds and sculpture sets, including my logo's a and v cast in one piece." },
+  "02-series-two": { slug: "sculpture-sets", year: 2024, type: "art", line: "plaster moulds and sculpture sets, including my logo's a and v cast in one piece." },
   "04-track-one": { slug: "fav-photos", year: 2024, type: "memories", line: "my fav photos of all time <3" },
   "07-series-four": { slug: "three-weeks", year: 2026, type: "memories", line: "a week each in lucknow, hyderabad and bangalore. so much fun." },
 };

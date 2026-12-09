@@ -6,7 +6,7 @@ export const plasterMoulds: Project = {
   slug: "plaster-moulds",
   title: "plaster moulds",
   year: 2024,
-  type: "made",
+  type: "art",
   depth: "shelf",
   line: "two plaster pieces: one that reads “a” and “v” for my names, and one about egypt's contrast between chaos and simplicity.",
   cover: i("av1.webp", "plaster block with a serif a cast into it"),

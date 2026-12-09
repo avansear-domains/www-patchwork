@@ -6,7 +6,7 @@ export const skybound: Project = {
   slug: "skybound",
   title: "skybound",
   year: 2025,
-  type: "made",
+  type: "art",
   depth: "shelf",
   line: "a board game about traveling the world: business cities pay more, cultural cities level you up, and remote cities hand you special cards.",
   cover: i("board-2.webp", 1600, 1600, "game board: a world map with colored continents and dice spaces in each corner"),
