@@ -7,12 +7,18 @@ export function Navbar() {
       <Link href="/" className="font-medium">
         avansear
       </Link>
-      <div className="flex items-center gap-5">
+      <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
         <Link href="/work" className="text-sm">
           work
         </Link>
         <Link href="/#index" className="text-sm">
           index
+        </Link>
+        <Link href="/#writings" className="text-sm">
+          writings
+        </Link>
+        <Link href="/#musix" className="text-sm">
+          musix
         </Link>
         <ThemeSwitcher />
       </div>

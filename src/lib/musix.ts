@@ -68,6 +68,24 @@ async function spotifyTrack(trackId: string) {
   }
 }
 
+// Album art and album name for many songs at once (Spotify allows 50 ids per call).
+export async function getSongArt(ids: string[]): Promise<Record<string, { art: string; album: string }>> {
+  const out: Record<string, { art: string; album: string }> = {};
+  const token = await getSpotifyToken().catch(() => null);
+  if (!token) return out;
+  for (let i = 0; i < ids.length; i += 50) {
+    try {
+      const res = await fetch(`https://api.spotify.com/v1/tracks?ids=${ids.slice(i, i + 50).join(",")}`, { headers: { Authorization: `Bearer ${token}` } });
+      if (!res.ok) continue;
+      const { tracks } = (await res.json()) as { tracks: ({ id: string; album: { name: string; images: { url: string }[] } } | null)[] };
+      for (const t of tracks) if (t?.album?.images?.[0]) out[t.id] = { art: t.album.images[0].url, album: t.album.name };
+    } catch {
+      // art is a nice-to-have
+    }
+  }
+  return out;
+}
+
 async function findYoutubeId(songName: string, artist: string) {
   try {
     const r = await YouTube.search(`${songName} - ${artist}`, { limit: 1, type: "video" });
