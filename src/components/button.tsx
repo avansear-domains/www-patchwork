@@ -46,14 +46,3 @@ export function EditButton({ href, label = "edit this page" }: { href: string; l
     </ButtonLink>
   );
 }
-
-/** Small rounded toggle used for filters. */
-export function Chip({ className = "", ...rest }: ComponentProps<"button">) {
-  return (
-    <button
-      type="button"
-      className={`min-h-8 cursor-pointer rounded-full border border-fg px-3 text-[13px] transition-opacity hover:opacity-75 aria-pressed:bg-fg aria-pressed:text-bg aria-pressed:hover:opacity-100 ${className}`}
-      {...rest}
-    />
-  );
-}

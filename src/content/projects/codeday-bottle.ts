@@ -6,7 +6,7 @@ export const codedayBottle: Project = {
   slug: "codeday-bottle",
   title: "codeday bottle",
   year: 2025,
-  type: "brand",
+  type: "product",
   depth: "shelf",
   line: "a doodle wrap for codeday's sipper bottle, grown out of the doodle style ankita and i made for codeday kolkata 2024.",
   cover: i("pattern-black.webp", 1600, 1067, "white doodles on black: laptops, ducks, pizza, a heart"),

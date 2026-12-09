@@ -4,7 +4,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { Button } from "@/components/button";
+import { FilterPills } from "@/components/filter-pills";
 import { PROJECT_TYPES, type Img, type ProjectType } from "@/lib/project-types";
 
 export type WorkRow = { slug: string; title: string; line: string; year: number; type: ProjectType; depth: string; cover: Img };
@@ -13,20 +13,10 @@ export function WorkList({ rows }: { rows: WorkRow[] }) {
   const [hidden, setHidden] = useState<ProjectType[]>([]);
   const types = PROJECT_TYPES.filter((t) => rows.some((r) => r.type === t));
   const shown = rows.filter((r) => !hidden.includes(r.type));
-  const toggle = (t: ProjectType) => setHidden((h) => (h.includes(t) ? h.filter((x) => x !== t) : [...h, t]));
 
   return (
     <>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="show types">
-        {types.map((t) => {
-          const on = !hidden.includes(t);
-          return (
-            <Button key={t} variant={on ? "solid" : "outline"} aria-pressed={on} title={on ? `hide ${t}` : `show ${t}`} onClick={() => toggle(t)}>
-              {t} <span className="tabular-nums">{rows.filter((r) => r.type === t).length}</span>
-            </Button>
-          );
-        })}
-      </div>
+      <FilterPills label="show types" groups={types} counts={Object.fromEntries(types.map((t) => [t, rows.filter((r) => r.type === t).length]))} hidden={hidden} setHidden={(h) => setHidden(h as ProjectType[])} />
       <ul className="flex flex-col border-t border-fg/30">
         {shown.map((p) => (
           <li key={p.slug} className="border-b border-fg/30">
@@ -44,7 +34,7 @@ export function WorkList({ rows }: { rows: WorkRow[] }) {
             </Link>
           </li>
         ))}
-        {shown.length === 0 && <li className="py-6 text-sm opacity-70">nothing here with those off. turn a type back on.</li>}
+        {shown.length === 0 && <li className="py-6 text-sm opacity-70">nothing here with everything off. turn a type back on.</li>}
       </ul>
     </>
   );

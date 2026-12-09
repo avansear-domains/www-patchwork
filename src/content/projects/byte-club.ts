@@ -6,7 +6,7 @@ export const byteClub: Project = {
   slug: "byte-club",
   title: "byte club",
   year: 2026,
-  type: "brand",
+  type: "product",
   depth: "shelf",
   line: "a builders' club for lucknow: cohorts that solve real problems for non-profits and local vendors. i made the brand and the site.",
   cover: i("logo.webp", 960, 550, "byteclub wordmark on rainbow rings"),

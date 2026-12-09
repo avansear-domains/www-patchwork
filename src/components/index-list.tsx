@@ -1,11 +1,11 @@
 "use client";
 
-// The index format from the mockup, shared by work, writings and musix: optional filter chips,
+// The index format, shared by writings and musix: optional filter pills,
 // then one row per thing that opens to show a picture (if any), a sentence and a link.
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { Chip } from "@/components/button";
+import { FilterPills } from "@/components/filter-pills";
 
 export type IndexRow = {
   key: string;
@@ -21,11 +21,11 @@ export type IndexRow = {
 };
 
 export function IndexList({ id, heading, note, rows, filters = true, className = "pt-16" }: { id: string; heading: string; note?: string; rows: IndexRow[]; filters?: boolean; className?: string }) {
-  const [filter, setFilter] = useState("all");
+  const [hidden, setHidden] = useState<string[]>([]);
   const [open, setOpen] = useState<string | null>(null);
   const groups = [...new Set(rows.map((r) => r.group).filter((g): g is string => !!g))];
-  const chips = filters && groups.length > 1 ? ["all", ...groups] : [];
-  const shown = rows.filter((r) => filter === "all" || r.group === filter);
+  const showPills = filters && groups.length > 1;
+  const shown = rows.filter((r) => !r.group || !hidden.includes(r.group));
 
   return (
     <section id={id} className={`page flex scroll-mt-6 flex-col gap-4 ${className}`}>
@@ -33,14 +33,8 @@ export function IndexList({ id, heading, note, rows, filters = true, className =
         <h2 className="text-sm font-medium">{heading}</h2>
         {note && <span className="font-mono text-xs opacity-70">{note}</span>}
       </div>
-      {chips.length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
-          {chips.map((t) => (
-            <Chip key={t} aria-pressed={filter === t} onClick={() => setFilter(t)}>
-              {t} <span className="opacity-70">{t === "all" ? rows.length : rows.filter((r) => r.group === t).length}</span>
-            </Chip>
-          ))}
-        </div>
+      {showPills && (
+        <FilterPills label={`filter ${id}`} groups={groups} counts={Object.fromEntries(groups.map((g) => [g, rows.filter((r) => r.group === g).length]))} hidden={hidden} setHidden={setHidden} />
       )}
       <ul className="flex flex-col border-t border-fg/30">
         {shown.map((r) => {

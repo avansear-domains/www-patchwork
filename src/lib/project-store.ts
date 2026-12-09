@@ -21,10 +21,10 @@ export const WORK_TO_PROJECT: Record<string, string> = {
 
 // Index details for grid works that become their own entries. Anything not listed still shows up, with defaults.
 const WORK_META: Record<string, { slug: string; year: number; type: ProjectType; line?: string }> = {
-  "01-series-one": { slug: "srinagar", year: 2026, type: "photo", line: "srinagar, j&k, in 2026: ze trip, and some codeday action <3" },
+  "01-series-one": { slug: "srinagar", year: 2026, type: "memories", line: "srinagar, j&k, in 2026: ze trip, and some codeday action <3" },
   "02-series-two": { slug: "sculpture-sets", year: 2024, type: "made", line: "plaster moulds and sculpture sets, including my logo's a and v cast in one piece." },
-  "04-track-one": { slug: "fav-photos", year: 2024, type: "photo", line: "my fav photos of all time <3" },
-  "07-series-four": { slug: "three-weeks", year: 2026, type: "photo", line: "a week each in lucknow, hyderabad and bangalore. so much fun." },
+  "04-track-one": { slug: "fav-photos", year: 2024, type: "memories", line: "my fav photos of all time <3" },
+  "07-series-four": { slug: "three-weeks", year: 2026, type: "memories", line: "a week each in lucknow, hyderabad and bangalore. so much fun." },
 };
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "work";
@@ -32,7 +32,7 @@ const GUESS = 1600; // R2 photos have no stored size; pictures render at their n
 
 function fromWork(w: Work): Project | null {
   if (WORK_TO_PROJECT[w.id] || w.media.type !== "images") return null;
-  const m = WORK_META[w.id] ?? { slug: slugify(w.title), year: new Date().getFullYear(), type: "photo" as const };
+  const m = WORK_META[w.id] ?? { slug: slugify(w.title), year: new Date().getFullYear(), type: "memories" as const };
   const pic = (src: string, alt: string) => ({ src, w: GUESS, h: GUESS, alt });
   return {
     slug: m.slug,
