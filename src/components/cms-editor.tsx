@@ -154,7 +154,7 @@ function WorkForm({ works, work, slot: initialSlot }: { works: Work[]; work?: Wo
       </label>
 
       <label className="flex flex-col gap-1">
-        <span>Link <span className="opacity-60">(optional, e.g. https://avansear.com/unsplash)</span></span>
+        <span>Link <span className="opacity-60">(optional, e.g. /unsplash or https://…)</span></span>
         <input name="link" type="url" defaultValue={work?.link ?? ""} className={input} />
       </label>
 

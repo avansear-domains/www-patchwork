@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export default async function LoginPage({ searchParams }: PageProps<"/cms/login">) {
   if (!cmsEnabled()) notFound();
   const { error, next } = await searchParams;
-  const to = typeof next === "string" && /^\/cms(\/[a-z0-9/-]*)?$/.test(next) ? next : "/cms";
+  const to = typeof next === "string" && /^\/cms(\/[a-z0-9/_-]*)?$/.test(next) ? next : "/cms";
   if (await isAuthed()) redirect(to);
 
   return (

@@ -1,5 +1,5 @@
 // Portfolio projects. Each lives in src/content/projects/<slug>.ts and is registered here.
-// Images go in public/work/<slug>/ (exported from Figma with `bun run figma --out`, then cropped).
+// Images live in R2 under work/<slug>/; their sizes are in src/content/media.json.
 import type { Project } from "@/lib/project-types";
 import { byteClub } from "@/content/projects/byte-club";
 import { cdh24 } from "@/content/projects/cdh-24";
@@ -16,7 +16,16 @@ import { si350 } from "@/content/projects/si-350";
 import { si394 } from "@/content/projects/si-394";
 import { stardewGur } from "@/content/projects/stardew-gur";
 import { umGpt } from "@/content/projects/um-gpt";
+import { colorGrid } from "@/content/projects/color-grid";
+import { plasterMoulds } from "@/content/projects/plaster-moulds";
+import { worstRemote } from "@/content/projects/worst-remote";
+import { myFonts } from "@/content/projects/my-fonts";
+import { foamCore } from "@/content/projects/foam-core";
+import { dreamerInDisorder } from "@/content/projects/dreamer-in-disorder";
+import { addictionVideo } from "@/content/projects/addiction-video";
+import { deceptionGame } from "@/content/projects/deception-game";
+import { randomMusicProject } from "@/content/projects/random-music-project";
 
-export const projects: Project[] = [eeb375, glowrift, stardewGur, si303, si350, nuclear, si394, umGpt, byteClub, cdh24, cdk24, cdlko, codedayBottle, rmGuide, skybound].sort((a, b) => b.year - a.year);
+export const projects: Project[] = [eeb375, glowrift, stardewGur, si303, si350, nuclear, si394, umGpt, byteClub, cdh24, cdk24, cdlko, codedayBottle, rmGuide, skybound, colorGrid, plasterMoulds, worstRemote, myFonts, foamCore, dreamerInDisorder, addictionVideo, deceptionGame, randomMusicProject].sort((a, b) => b.year - a.year);
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

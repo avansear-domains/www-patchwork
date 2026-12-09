@@ -1,5 +1,4 @@
 import { Beyond } from "@/components/beyond";
-import { Footer } from "@/components/footer";
 import { IndexList, type IndexRow } from "@/components/index-list";
 import { Intro } from "@/components/intro";
 import { MusixSync } from "@/components/musix-sync";
@@ -37,7 +36,6 @@ export default async function Home() {
       <WorkGrid works={works} musix={musix} pages={pages} />
       <IndexList id="index" heading={`index: everything, ${workRows.length} things`} note="one picture + one sentence" rows={workRows} />
       <Beyond />
-      <Footer />
       <MusixSync />
     </>
   );

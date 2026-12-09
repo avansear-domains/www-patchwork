@@ -1,6 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Geist } from "next/font/google";
+import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIALS } from "@/lib/site";
 import { THEME_KEY, themeCss } from "@/lib/themes";
 import "./globals.css";
 
@@ -9,18 +13,17 @@ const geist = Geist({
   subsets: ["latin"],
 });
 
-// Link previews need absolute URLs on the domain this deployment actually serves.
-// On Vercel, VERCEL_PROJECT_PRODUCTION_URL is this project's production domain (test.avansear.com for now).
-const baseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://avansear.com");
+const ogImage = { url: "/og", width: 1200, height: 630, alt: "avan's portfolio" };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(baseUrl),
-  title: "avan",
-  description: "say hi :)",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "avan", template: "%s" },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: "avan sear", url: SITE_URL }],
+  creator: "avan sear",
+  keywords: ["avan sear", "avansear", "vishruth siddi", "product designer", "ux designer", "ux research", "portfolio", "university of michigan"],
+  alternates: { canonical: "/", types: { "application/rss+xml": "/rss" } },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "32x32", type: "image/x-icon" },
@@ -29,40 +32,42 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
     apple: "/favi.png",
   },
+  manifest: "/manifest.webmanifest",
   openGraph: {
     title: "i'm avan",
-    description:
-      "high functioning insomniac. 20 y/o weirdo who does things based on instincts and intuition.",
+    description: SITE_DESCRIPTION,
     siteName: "avan's portfolio",
-    url: baseUrl,
+    url: SITE_URL,
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: `${baseUrl}/og?title=${encodeURIComponent("i'm avan")}&v=2`,
-        width: 1200,
-        height: 630,
-        alt: "avan's portfolio",
-      },
-    ],
+    images: [ogImage],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "i'm avan",
-    description:
-      "high functioning insomniac. 20 y/o weirdo who does things based on instincts and intuition.",
-  },
+  twitter: { card: "summary_large_image", title: "i'm avan", description: SITE_DESCRIPTION, images: [ogImage.url] },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+    googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 },
   },
+};
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, colorScheme: "light dark" };
+
+// Tells search engines who the site is about (shows up as a knowledge panel / sitelinks).
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${SITE_URL}/#site`, url: SITE_URL, name: "avan's portfolio", inLanguage: "en" },
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#avan`,
+      name: "avan sear",
+      alternateName: ["avansear", "vishruth siddi"],
+      url: SITE_URL,
+      image: `${SITE_URL}/logo.png`,
+      jobTitle: "product designer",
+      sameAs: SOCIALS.map((s) => s.href),
+    },
+  ],
 };
 
 // Runs before paint so a saved theme applies without a flash.
@@ -78,6 +83,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <style dangerouslySetInnerHTML={{ __html: themeCss }} />
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
         {process.env.RYBBIT_SITE_ID && (
           <script
             src="https://app.rybbit.io/api/script.js"
@@ -88,7 +94,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col font-sans" suppressHydrationWarning>
         <Navbar />
-        {children}
+        <div className="flex flex-1 flex-col">{children}</div>
+        <Footer />
+        {process.env.VERCEL === "1" && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );

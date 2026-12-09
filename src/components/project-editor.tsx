@@ -152,6 +152,7 @@ const blank = (kind: Block["kind"], cover: Img): Block => {
     case "quote": return { kind, text: "" };
     case "list": return { kind, items: [] };
     case "cards": return { kind, items: [["", ""]] };
+    case "video": return { kind, youtube: "" };
     case "section": return { kind, title: "" };
   }
 };
@@ -235,6 +236,17 @@ function BlockFields({ slug, b, set }: { slug: string; b: Block; set: Set<Block>
         </>
       );
     }
+    case "video":
+      return (
+        <>
+          <Field
+            label="youtube link or id"
+            value={b.youtube}
+            onChange={(v) => set({ ...b, youtube: v.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/)?.[1] ?? v.trim() })}
+          />
+          <Field label="caption (optional)" value={b.caption ?? ""} onChange={(caption) => set({ ...b, caption: caption || undefined })} />
+        </>
+      );
     case "quote":
       return (
         <>

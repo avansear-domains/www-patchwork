@@ -13,11 +13,12 @@ export type Block =
   | { kind: "quote"; text: string; by?: string }
   | { kind: "list"; heading?: string; items: string[] }
   | { kind: "cards"; heading?: string; items: [title: string, text: string][] }
+  | { kind: "video"; youtube: string; caption?: string } // a youtube video, by its id
   | { kind: "section"; title: string }; // a small section heading, like "process"
 
 export const PROJECT_TYPES = ["design", "research", "brand", "game", "product", "writing", "photo", "made"] as const;
 export type ProjectType = (typeof PROJECT_TYPES)[number];
-export const BLOCK_KINDS = ["text", "image", "split", "gallery", "quote", "list", "cards", "section"] as const;
+export const BLOCK_KINDS = ["text", "image", "split", "gallery", "quote", "list", "cards", "video", "section"] as const;
 
 export type Project = {
   slug: string;

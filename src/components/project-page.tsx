@@ -78,6 +78,22 @@ function BlockView({ b }: { b: Block }) {
           ))}
         </div>
       );
+    case "video":
+      return (
+        <figure className="flex flex-col gap-3">
+          <div className="relative aspect-video w-full overflow-hidden">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${b.youtube}?rel=0`}
+              title={b.caption ?? "video"}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture"
+              allowFullScreen
+              loading="lazy"
+              className="absolute inset-0 h-full w-full"
+            />
+          </div>
+          {b.caption && <figcaption className="text-sm opacity-70">{b.caption}</figcaption>}
+        </figure>
+      );
     case "quote":
       return (
         <blockquote className="max-w-3xl border-l-2 border-fg py-1 pl-5 text-lg leading-relaxed opacity-90">

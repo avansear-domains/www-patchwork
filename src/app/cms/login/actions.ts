@@ -6,7 +6,7 @@ import { checkKey, clearSession, setSession } from "@/lib/auth";
 // Only ever send people back inside /cms.
 const safeNext = (v: FormDataEntryValue | null) => {
   const s = String(v ?? "");
-  return /^\/cms(\/[a-z0-9/-]*)?$/.test(s) ? s : "/cms";
+  return /^\/cms(\/[a-z0-9/_-]*)?$/.test(s) ? s : "/cms";
 };
 
 export async function login(formData: FormData) {

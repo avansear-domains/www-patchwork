@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { TravelogueMap } from "@/components/travelogue-map";
 import { getMarkers } from "@/lib/travelogue";
 
-export const metadata: Metadata = { title: "travelogue · avan", description: "places i've been, and places i want to go" };
+export const metadata: Metadata = { title: "travelogue · avan", description: "places i've been, and places i want to go", alternates: { canonical: "/travelogue" } };
 export const revalidate = 600;
-export const dynamic = "force-dynamic"; // key read at request time, so changing it in vercel needs no rebuild
 
 const pill = "flex items-center gap-2 rounded-full border border-fg/30 px-3 py-1.5 text-xs";
 
@@ -24,13 +24,16 @@ export default async function Travelogue() {
             .
           </p>
         </div>
-        <div className="flex gap-2" role="region" aria-label="map legend">
+        <div className="flex items-center gap-2" role="region" aria-label="map legend">
           <span className={pill}>
             <span className="size-2.5 rounded-full border-2 border-bg bg-fg outline outline-fg/40" aria-hidden /> visited <span className="tabular-nums">{rows.length - wishes}</span>
           </span>
           <span className={pill}>
             <span className="text-[15px] leading-none" aria-hidden>★</span> wishes <span className="tabular-nums">{wishes}</span>
           </span>
+          <Link href="/cms/travelogue" aria-label="edit the map" title="edit the map" className="inline-flex size-9 items-center justify-center border border-dashed border-fg">
+            <span aria-hidden>✎</span>
+          </Link>
         </div>
       </header>
       <div className="relative h-[72vh] min-h-[420px] overflow-hidden rounded-sm border border-fg/25">

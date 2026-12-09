@@ -185,5 +185,16 @@ export async function syncSongs(): Promise<string[]> {
     added++;
   }
   log.push(added ? `Added ${added} song(s)` : "No new songs");
+
+  // The player needs a youtube id for this week's song. If the lookup failed when it was added
+  // (quota, no match), retry it here; the same 50-per-day cap covers this.
+  const { data: latest } = await db.from("musix_songs").select("id, song_name, artist, youtube_id").order("created_at", { ascending: false }).limit(1).maybeSingle();
+  if (latest && !latest.youtube_id) {
+    const youtubeId = await findYoutubeId(latest.song_name, latest.artist);
+    if (youtubeId) {
+      const { error } = await db.from("musix_songs").update({ youtube_id: youtubeId }).eq("id", latest.id);
+      log.push(error ? `Couldn't save youtube id: ${error.message}` : `Found youtube id for ${latest.song_name}`);
+    }
+  }
   return log;
 }

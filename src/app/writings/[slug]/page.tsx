@@ -16,7 +16,13 @@ export async function generateMetadata({ params }: PageProps<"/writings/[slug]">
   const r = await find((await params).slug);
   if (!r) return {};
   const { title, summary } = r.post;
-  return { title: `${title} · avan`, description: summary, openGraph: { title, description: summary, type: "article", publishedTime: r.post.date } };
+  return {
+    title: `${title} · avan`,
+    description: summary,
+    alternates: { canonical: `/writings/${r.post.slug}` },
+    openGraph: { title, description: summary, type: "article", publishedTime: r.post.date, images: [`/og?title=${encodeURIComponent(title)}`] },
+    twitter: { card: "summary_large_image", title, description: summary },
+  };
 }
 
 const pill = "inline-flex min-h-11 max-w-full items-center gap-2 border border-fg px-4.5 text-sm";
@@ -32,7 +38,7 @@ export default async function Post({ params }: PageProps<"/writings/[slug]">) {
         <h1 className="text-4xl leading-tight font-semibold tracking-tighter">{post.title}</h1>
         {post.summary && <p className="text-lg leading-relaxed opacity-80">{post.summary}</p>}
       </header>
-      {/* The post's own HTML, from the user's own repo. */}
+      {/* The post's own HTML, written by the site owner in /cms/w. */}
       <article className="writing border-t border-fg/30 pt-8 text-[17px] leading-relaxed" dangerouslySetInnerHTML={{ __html: post.html }} />
       <nav className="flex flex-wrap gap-3 border-t border-fg/30 pt-8">
         {older && (
@@ -45,6 +51,9 @@ export default async function Post({ params }: PageProps<"/writings/[slug]">) {
             <span className="truncate">{newer.title}</span> <span aria-hidden>→</span>
           </Link>
         )}
+        <Link href={`/cms/w/${post.slug}`} aria-label="edit this writing" title="edit this writing" className="inline-flex size-11 items-center justify-center border border-dashed border-fg">
+          <span aria-hidden>✎</span>
+        </Link>
         <Link href="/writings" className="inline-flex min-h-11 items-center bg-fg px-4.5 text-sm text-bg">
           all writings
         </Link>

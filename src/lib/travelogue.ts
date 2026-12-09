@@ -1,15 +1,22 @@
-// Server-only. Travelogue markers live in Supabase (same project as musix); edited from the old site's admin.
-import { createClient } from "@supabase/supabase-js";
+// Server-only. Travelogue markers live in R2 (travelogue/markers.json), edited at /cms/travelogue.
+// Moved over from the old site's Supabase table by scripts/migrate-old-site.ts.
+import { cache } from "react";
 import type { TravelogueMarkerApiRow } from "@/components/travelogue-map";
+import { getText, putText } from "@/lib/r2";
 
-export async function getMarkers(): Promise<TravelogueMarkerApiRow[]> {
-  const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_ANON_KEY;
-  if (!url || !key) return [];
-  const { data, error } = await createClient(url, key)
-    .from("travelogue_markers")
-    .select("id, latitude, longitude, marker_text, marker_type, sort_rank")
-    .order("sort_rank", { ascending: false })
-    .order("created_at", { ascending: true });
-  if (error) console.error("travelogue:", error.message);
-  return (data ?? []) as TravelogueMarkerApiRow[];
+export type Marker = TravelogueMarkerApiRow & { marker_type: "visited" | "wishes" };
+export const MARKERS_KEY = "travelogue/markers.json";
+
+export const getMarkers = cache(async (): Promise<Marker[]> => {
+  try {
+    const raw = await getText(MARKERS_KEY);
+    return raw ? (JSON.parse(raw) as Marker[]) : [];
+  } catch (e) {
+    console.error("travelogue:", e);
+    return [];
+  }
+});
+
+export async function writeMarkers(markers: Marker[]) {
+  await putText(MARKERS_KEY, JSON.stringify(markers, null, 2));
 }
