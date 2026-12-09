@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CodedayEmbed } from "@/components/codeday-embed";
+import { CodedayStrip } from "@/components/codeday-strip";
 
 // Easter egg: hold "avansear" in the navbar for 7 seconds, or click it 7 times. Not linked, not in the sitemap.
 export const metadata: Metadata = { title: "psst · avan", robots: { index: false, follow: false } };
@@ -10,14 +11,15 @@ export default function Codeday() {
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold tracking-tighter">psst, you found it</h1>
         <p className="opacity-90">
-          this is codeday.org right now, scrolled all the way down. the illustrations in their footer are ones ankita and i
-          drew for codeday, and after their redesign they ended up living down there, with our names tucked in.{" "}
+          ankita and i drew these for codeday, and after their redesign they ended up living in the footer of codeday.org,
+          with our names tucked in. below is their site right now, scrolled all the way down.{" "}
           <a href="https://www.codeday.org/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
             go see it for real
           </a>
           .
         </p>
       </div>
+      <CodedayStrip />
       <CodedayEmbed />
     </main>
   );
