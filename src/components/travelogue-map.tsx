@@ -499,5 +499,6 @@ export function TravelogueMap({ rows, token }: { rows: TravelogueMarkerApiRow[];
         the map couldn&apos;t load. an ad blocker can block it; try turning it off for this site.
       </div>
     )
-  return <div ref={containerRef} className="absolute inset-0" aria-label="travel map" />
+  // maplibre's css makes the map element position:relative, so size it explicitly instead of with inset-0
+  return <div ref={containerRef} className="!absolute inset-0 h-full w-full" aria-label="travel map" />
 }
