@@ -94,7 +94,7 @@ export function MusixTile({ now, player, open, onOpen }: { now: NowPlaying | nul
             type="button"
             aria-label={player.playing ? "Pause" : "Play"}
             onClick={(e) => { e.stopPropagation(); player.toggle(); }}
-            className="grid size-14 place-items-center border border-white/60 bg-white/15 backdrop-blur-sm cursor-pointer hover:bg-white/25"
+            className="grid size-14 place-items-center rounded-full bg-white/15 backdrop-blur-sm cursor-pointer hover:bg-white/25"
           >
             {player.playing ? <Pause className="size-7" /> : <Play className="size-7 ml-0.5" />}
           </button>
