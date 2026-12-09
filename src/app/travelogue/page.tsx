@@ -12,7 +12,7 @@ export default async function Travelogue() {
   const rows = await getMarkers();
   const wishes = rows.filter((r) => r.marker_type === "wishes").length;
   return (
-    <main className="page flex flex-col gap-6 pt-6 pb-16">
+    <main className="fit-screen page flex min-h-0 flex-1 flex-col gap-6 pt-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-2">
           <h1 className="text-2xl font-semibold tracking-tighter">travelogue</h1>
@@ -34,7 +34,7 @@ export default async function Travelogue() {
           <EditButton href="/cms/travelogue" label="edit the map" />
         </div>
       </header>
-      <div className="relative h-[72vh] min-h-[420px] overflow-hidden rounded-sm border border-fg/25">
+      <div className="relative min-h-80 flex-1 overflow-hidden rounded-sm border border-fg/25">
         <TravelogueMap rows={rows} token={process.env.NEXT_PUBLIC_ARENARIUM_KEY || process.env.ARENARIUM_TOKEN || process.env.NEXT_PUBLIC_ARENARIUM_TOKEN} />
       </div>
     </main>

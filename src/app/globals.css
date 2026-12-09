@@ -26,3 +26,8 @@ body {
 .writing a { text-decoration: underline; text-underline-offset: 4px; }
 .writing h1 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; margin: 1.5rem 0 0.5rem; }
 .writing img { max-width: 100%; height: auto; border-radius: 0.125rem; }
+
+/* Pages that fit in one screen (the travelogue map): the page is exactly the viewport's height,
+   and the .fit-screen main stretches to fill whatever the navbar and footer leave. */
+body:has(.fit-screen) { height: 100dvh; min-height: 0; }
+body:has(.fit-screen) > div { min-height: 0; }
