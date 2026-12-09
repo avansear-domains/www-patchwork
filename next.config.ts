@@ -23,6 +23,10 @@ const nextConfig: NextConfig = {
       ...moved("archive", OLD_ARCHIVE),
       { source: "/projects", destination: "/patchwork", permanent: true },
       { source: "/work", destination: "/patchwork", permanent: true },
+      // shortcuts into the (key-locked) admin pages
+      { source: "/:hub(admin|edit)", destination: "/cms", permanent: false },
+      { source: "/writings/:x(admin|edit|add)", destination: "/cms/w", permanent: false },
+      { source: "/patchwork/:x(admin|edit|add)", destination: "/cms/p", permanent: false },
       { source: "/resume", destination: "/resume.pdf", permanent: false },
       { source: "/resume/pdf", destination: "/resume.pdf", permanent: true },
       // the font downloads on /my-fonts moved to R2

@@ -52,7 +52,7 @@ export function WritingEditor({ initial, all }: { initial: Writing | null; all: 
   const set = (k: keyof Writing) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setW({ ...w, [k]: e.target.value });
 
   return (
-    <Shell title={initial ? `edit: ${initial.title}` : "new writing"} back={initial ? { href: `/writings/${initial.slug}`, label: "back to the post" } : { href: "/writings", label: "all writings" }}>
+    <Shell title={initial ? `edit: ${initial.title}` : "new writing"} back={initial ? { href: `/writings/${initial.slug}`, label: "back to the post" } : { href: "/cms/w", label: "writings admin" }}>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-1 text-sm sm:col-span-2">title<input className={input} value={w.title} onChange={set("title")} /></label>
         <label className="flex flex-col gap-1 text-sm">slug (the url)<input className={input} value={w.slug} onChange={set("slug")} placeholder="like-this" /></label>
@@ -158,7 +158,7 @@ export function LinksEditor({ initial, origin }: { initial: ShortLink[]; origin:
   const host = origin.replace(/^https?:\/\//, "");
 
   return (
-    <Shell title="short links" back={{ href: "/cms", label: "cms" }}>
+    <Shell title="short links" back={{ href: "/cms", label: "all admin pages" }}>
       <p className="text-sm opacity-80">{host}/&lt;slug&gt; sends people to the url. adding a slug that exists replaces its url.</p>
       <form
         className="grid gap-2 sm:grid-cols-[12rem_1fr_auto]"

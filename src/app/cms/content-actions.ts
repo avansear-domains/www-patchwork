@@ -17,6 +17,7 @@ export async function saveWriting(originalSlug: string | null, w: Writing) {
   await requireAuth();
   const post: Writing = { slug: w.slug.trim(), title: w.title.trim(), summary: w.summary.trim(), date: w.date.trim(), html: w.html.trim() };
   if (!SLUG_RE.test(post.slug)) throw new Error("slug: lowercase letters, numbers, - and _ only");
+  if (["admin", "edit", "add", "new"].includes(post.slug)) throw new Error(`/writings/${post.slug} is a shortcut to the editor, pick another slug`);
   if (!post.title) throw new Error("title is required");
   if (!DATE_RE.test(post.date)) throw new Error("date must be yyyy-mm-dd");
   if (!post.html) throw new Error("the post is empty");

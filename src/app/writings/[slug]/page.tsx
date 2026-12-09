@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { formatDate, getWritings } from "@/lib/writings";
-import { ButtonLink, EditButton } from "@/components/button";
+import { ButtonLink } from "@/components/button";
 
 export const revalidate = 3600;
 export const generateStaticParams = async () => (await getWritings()).map((w) => ({ slug: w.slug }));
@@ -50,7 +50,6 @@ export default async function Post({ params }: PageProps<"/writings/[slug]">) {
             <span className="truncate">{newer.title}</span> <span aria-hidden>→</span>
           </ButtonLink>
         )}
-        <EditButton href={`/cms/w/${post.slug}`} label="edit this writing" />
         <ButtonLink href="/writings" variant="solid">
           all writings
         </ButtonLink>

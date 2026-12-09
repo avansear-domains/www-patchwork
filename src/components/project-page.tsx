@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Block, Img, Project } from "@/lib/project-types";
-import { ButtonLink, EditButton } from "@/components/button";
+import { ButtonLink } from "@/components/button";
 
 const mono = "font-mono text-xs opacity-70";
 const body = "text-base leading-relaxed opacity-90";
@@ -171,7 +171,6 @@ export function ProjectPage({ p }: { p: Project }) {
               {l.label}
             </ButtonLink>
           ))}
-          <EditButton href={p.editHref ?? `/cms/p/${p.slug}`} />
           <ButtonLink href={p.unlisted ? "/archive" : "/patchwork"} variant="solid">
             {p.unlisted ? "the archive" : "all patchwork"}
           </ButtonLink>

@@ -34,7 +34,6 @@ export type Project = {
   links?: { label: string; href: string }[];
   thanks?: string;
   locked?: { label: string; href: string }; // a password-locked extra (see /vault)
-  editHref?: string; // where the edit button goes; defaults to /cms/p/<slug>
   unlisted?: boolean; // reachable by its link only: left out of /work and the sitemap, and not indexed
 };
 

@@ -17,7 +17,7 @@ const isFile = (v: FormDataEntryValue | null): v is File => v instanceof File &&
 
 function revalidate() {
   revalidatePath("/");
-  revalidatePath("/cms");
+  revalidatePath("/cms/home");
 }
 
 export async function saveWork(formData: FormData) {

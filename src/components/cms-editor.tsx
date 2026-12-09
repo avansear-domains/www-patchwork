@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { deleteWork, saveWork } from "@/app/cms/actions";
 import { GRID_COLS, MUSIX_SLOT, SLOT_COUNT, type ImageItem, type Work } from "@/lib/types";
@@ -257,10 +258,13 @@ export function CmsEditor({ works, logout }: { works: Work[]; logout: () => Prom
   return (
     <main className="page flex flex-col gap-8 py-6">
       <header className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">cms</h1>
-        <form action={logout}>
-          <button type="submit" className={btn}>sign out</button>
-        </form>
+        <h1 className="text-2xl font-semibold tracking-tighter">home grid</h1>
+        <div className="flex gap-2">
+          <Link href="/cms" className={btn}>all admin pages</Link>
+          <form action={logout}>
+            <button type="submit" className={btn}>sign out</button>
+          </form>
+        </div>
       </header>
 
       <section className="flex flex-col gap-2">
