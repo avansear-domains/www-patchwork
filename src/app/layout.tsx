@@ -5,6 +5,7 @@ import { Geist } from "next/font/google";
 import Script from "next/script";
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
+import { SiteChrome } from "@/components/site-chrome";
 import { SITE_NAME, SITE_URL, SOCIALS, tagline } from "@/lib/site";
 import { THEME_KEY, darkTheme, lightTheme, themeCss } from "@/lib/themes";
 import "./globals.css";
@@ -93,9 +94,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         )}
       </head>
       <body className="min-h-full flex flex-col font-sans" suppressHydrationWarning>
-        <Navbar />
+        <SiteChrome>
+          <Navbar />
+        </SiteChrome>
         <div className="flex flex-1 flex-col">{children}</div>
-        <Footer />
+        <SiteChrome>
+          <Footer />
+        </SiteChrome>
         {process.env.VERCEL === "1" && (
           <>
             <Analytics />

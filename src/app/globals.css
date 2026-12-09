@@ -39,12 +39,14 @@ body {
 body:has(.fit-screen) { height: 100dvh; min-height: 0; }
 body:has(.fit-screen) > div { min-height: 0; }
 
-/* /codeday strip: light art on light themes, and a slow endless slide (still for reduced motion). */
-[data-theme="sage"] .strip-dark, [data-theme="peach"] .strip-dark { display: none; }
-[data-theme="sage"] .strip-light, [data-theme="peach"] .strip-light { display: block; }
+/* /codeday is an easter egg with its own look: no site themes, just light or dark from the device,
+   in the colors of the codeday strips themselves. */
+:root:has(.easter) { --bg-color: #1e111a !important; --fg-color: #f2c9d6 !important; }
+.easter .strip-light { display: none; }
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .strip-dark { display: none; }
-  :root:not([data-theme]) .strip-light { display: block; }
+  :root:has(.easter) { --bg-color: #fcf8f9 !important; --fg-color: #6a2646 !important; }
+  .easter .strip-dark { display: none; }
+  .easter .strip-light { display: block; }
 }
 @keyframes strip-slide { to { transform: translateX(-50%); } }
 .strip-row { animation: strip-slide 90s linear infinite; }

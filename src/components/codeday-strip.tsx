@@ -1,5 +1,5 @@
-// The codeday footer illustrations (ankita's and mine), drifting sideways forever. Dark strip on dark themes,
-// light strip on light ones (see .strip-* in globals.css). Clicking opens codeday.org.
+// The codeday footer illustrations (ankita's and mine), drifting sideways forever. Dark or light strip by the
+// device's setting (see .easter in globals.css). Clicking opens codeday.org.
 const W = 3839, H = 436;
 
 function Row({ src }: { src: string }) {
@@ -18,7 +18,7 @@ export function CodedayStrip() {
   return (
     <a href="https://www.codeday.org/" target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-sm border border-fg/25" aria-label="open codeday.org">
       <span className="strip-dark block"><Row src="/easter/codeday-dark.webp" /></span>
-      <span className="strip-light hidden"><Row src="/easter/codeday-light.webp" /></span>
+      <span className="strip-light"><Row src="/easter/codeday-light.webp" /></span>
     </a>
   );
 }

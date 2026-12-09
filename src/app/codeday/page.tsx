@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "psst · avan", robots: { index: fals
 
 export default function Codeday() {
   return (
-    <main className="fit-screen page flex min-h-0 flex-1 flex-col gap-6 pt-6">
+    <main className="easter fit-screen page flex min-h-0 flex-1 flex-col gap-6 py-6">
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold tracking-tighter">psst, you found it</h1>
         <p className="opacity-90">
