@@ -15,6 +15,9 @@ export const themes: Theme[] = [
 
 export const defaultTheme = themes[0].name;
 export const THEME_KEY = "theme";
+// First visit on a device (nothing picked yet): follow the device's light/dark setting.
+export const darkTheme = "noire";
+export const lightTheme = "peach";
 
 // CSS that sets --bg-color / --fg-color per theme, injected in the root layout.
 export const themeCss = themes
@@ -22,4 +25,6 @@ export const themeCss = themes
     (t, i) =>
       `${i === 0 ? ":root," : ""}[data-theme="${t.name}"]{--bg-color:${t.bg};--fg-color:${t.fg}}`,
   )
-  .join("\n");
+  .join("\n") +
+  // before the script runs (or without js): light devices still get the light theme
+  `\n@media (prefers-color-scheme: light){:root:not([data-theme]){--bg-color:${themes.find((t) => t.name === lightTheme)!.bg};--fg-color:${themes.find((t) => t.name === lightTheme)!.fg}}}`;

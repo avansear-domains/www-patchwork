@@ -5,7 +5,7 @@ import { Geist } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIALS } from "@/lib/site";
-import { THEME_KEY, themeCss } from "@/lib/themes";
+import { THEME_KEY, darkTheme, lightTheme, themeCss } from "@/lib/themes";
 import "./globals.css";
 
 const geist = Geist({
@@ -71,7 +71,8 @@ const jsonLd = {
 };
 
 // Runs before paint so a saved theme applies without a flash.
-const themeInit = `try{var t=localStorage.getItem(${JSON.stringify(THEME_KEY)});if(t)document.documentElement.dataset.theme=t}catch(e){}`;
+// A theme picked on this device wins. Until then, follow the device's light/dark setting (live, if it changes).
+const themeInit = `try{var k=${JSON.stringify(THEME_KEY)},d=document.documentElement,m=matchMedia("(prefers-color-scheme: light)"),t=localStorage.getItem(k);function f(){d.dataset.theme=m.matches?${JSON.stringify(lightTheme)}:${JSON.stringify(darkTheme)}}if(t)d.dataset.theme=t;else{f();m.addEventListener("change",function(){if(!localStorage.getItem(k))f()})}}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

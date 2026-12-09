@@ -5,9 +5,15 @@ import { defaultTheme, themes, THEME_KEY } from "@/lib/themes";
 
 const listeners = new Set<() => void>();
 
+// Also watches the attribute itself, so a device light/dark switch (before any pick) updates the circles.
 function subscribe(cb: () => void) {
   listeners.add(cb);
-  return () => listeners.delete(cb);
+  const mo = new MutationObserver(cb);
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => {
+    listeners.delete(cb);
+    mo.disconnect();
+  };
 }
 
 function getSnapshot() {
