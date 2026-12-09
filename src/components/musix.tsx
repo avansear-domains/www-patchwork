@@ -156,3 +156,35 @@ export function MusixPanel({ now, songs, player }: { now: NowPlaying | null; son
     </div>
   );
 }
+
+/** The top of /musix: this week's song, playable. */
+export function MusixHero({ now }: { now: NowPlaying | null }) {
+  const player = useMusixPlayer(now?.youtubeId ?? null);
+  if (!now) return <p className="page pt-8 text-sm opacity-70">nothing playing right now</p>;
+  return (
+    <section className="page flex flex-col gap-6 pt-8 sm:flex-row sm:items-end">
+      {player.element}
+      <button
+        type="button"
+        onClick={player.toggle}
+        disabled={!player.canPlay}
+        aria-label={player.playing ? "Pause" : "Play"}
+        className="group relative aspect-square w-full max-w-72 shrink-0 cursor-pointer overflow-hidden rounded-sm border border-fg/25 disabled:cursor-default"
+      >
+        {now.albumArt ? <Image src={now.albumArt} alt="" fill sizes="288px" className="object-cover" /> : <span className="grid size-full place-items-center text-4xl">♪</span>}
+        {player.canPlay && (
+          <span className={`absolute inset-0 grid place-items-center bg-black/40 text-white transition-opacity group-hover:opacity-100 ${player.playing ? "opacity-0" : "opacity-100"}`}>
+            {player.playing ? <Pause className="size-10" /> : <Play className="ml-1 size-10" />}
+          </span>
+        )}
+      </button>
+      <div className="flex flex-col gap-1.5">
+        <span className="font-mono text-xs opacity-70">this week · {now.week.toLowerCase()}</span>
+        <span className="text-4xl leading-tight font-semibold tracking-tighter">{maybeLink(lower(now.songName), now.trackUrl)}</span>
+        <span className="text-lg opacity-90">{maybeLink(lower(now.artist), now.artistUrl)}</span>
+        {now.albumName && <span className="text-sm opacity-70">{maybeLink(lower(now.albumName), now.albumUrl)}</span>}
+        {player.canPlay && <span className="mt-2 font-mono text-xs opacity-70">{player.playing ? "playing" : "tap the cover to play"}</span>}
+      </div>
+    </section>
+  );
+}

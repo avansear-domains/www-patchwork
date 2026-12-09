@@ -16,3 +16,8 @@ body {
 @utility page {
   @apply mx-auto w-full max-w-6xl px-6;
 }
+
+/* Writings: the posts are plain HTML from the old site's repo. */
+.writing a { text-decoration: underline; text-underline-offset: 4px; }
+.writing h1 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; margin: 1.5rem 0 0.5rem; }
+.writing img { max-width: 100%; height: auto; border-radius: 0.125rem; }

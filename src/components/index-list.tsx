@@ -19,7 +19,7 @@ export type IndexRow = {
   external?: boolean;
 };
 
-export function IndexList({ id, heading, note, rows, filters = true }: { id: string; heading: string; note?: string; rows: IndexRow[]; filters?: boolean }) {
+export function IndexList({ id, heading, note, rows, filters = true, className = "pt-16" }: { id: string; heading: string; note?: string; rows: IndexRow[]; filters?: boolean; className?: string }) {
   const [filter, setFilter] = useState("all");
   const [open, setOpen] = useState<string | null>(null);
   const groups = [...new Set(rows.map((r) => r.group).filter((g): g is string => !!g))];
@@ -27,7 +27,7 @@ export function IndexList({ id, heading, note, rows, filters = true }: { id: str
   const shown = rows.filter((r) => filter === "all" || r.group === filter);
 
   return (
-    <section id={id} className="page flex scroll-mt-6 flex-col gap-4 pt-16">
+    <section id={id} className={`page flex scroll-mt-6 flex-col gap-4 ${className}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2 className="text-sm font-medium">{heading}</h2>
         {note && <span className="font-mono text-xs opacity-70">{note}</span>}

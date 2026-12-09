@@ -11,14 +11,14 @@ export function Navbar() {
         <Link href="/work" className="text-sm">
           work
         </Link>
-        <Link href="/#index" className="text-sm">
-          index
-        </Link>
-        <Link href="/#writings" className="text-sm">
+        <Link href="/writings" className="text-sm">
           writings
         </Link>
-        <Link href="/#musix" className="text-sm">
+        <Link href="/musix" className="text-sm">
           musix
+        </Link>
+        <Link href="/beyond" className="text-sm">
+          beyond
         </Link>
         <ThemeSwitcher />
       </div>
