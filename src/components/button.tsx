@@ -2,7 +2,7 @@
 // so they share a height, padding, border and hover.
 //   solid    the main action on a screen ("all patchwork", "save")
 //   outline  everything else ("amazon", "delete", older/newer)
-//   dashed   owner-only or special actions (edit ✎, locked 🔒, + new)
+//   dashed   special actions (locked 🔒)
 // icon: a square button holding a single glyph.
 import Link from "next/link";
 import type { ComponentProps } from "react";
@@ -36,13 +36,4 @@ export function ButtonLink({ variant, icon, className, href, ...rest }: Omit<Com
   const cls = buttonClass({ variant, icon, className });
   if (/^https?:\/\//.test(href)) return <a href={href} target="_blank" rel="noopener noreferrer" className={cls} {...(rest as ComponentProps<"a">)} />;
   return <Link href={href} className={cls} {...rest} />;
-}
-
-/** The dashed ✎ square that takes the owner to a page's editor. */
-export function EditButton({ href, label = "edit this page" }: { href: string; label?: string }) {
-  return (
-    <ButtonLink href={href} variant="dashed" icon aria-label={label} title={label}>
-      <span aria-hidden>✎</span>
-    </ButtonLink>
-  );
 }

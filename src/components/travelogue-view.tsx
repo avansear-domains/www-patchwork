@@ -2,7 +2,7 @@
 
 // The travelogue page's interactive part: the visited / wishes toggles and the map they filter.
 import { useState } from "react";
-import { Button, EditButton } from "@/components/button";
+import { Button } from "@/components/button";
 import { TravelogueMap, type MarkerKind, type TravelogueMarkerApiRow } from "@/components/travelogue-map";
 
 export function TravelogueView({ rows, token }: { rows: (TravelogueMarkerApiRow & { marker_type: MarkerKind })[]; token?: string }) {
@@ -36,7 +36,6 @@ export function TravelogueView({ rows, token }: { rows: (TravelogueMarkerApiRow 
               </Button>
             );
           })}
-          <EditButton href="/cms/travelogue" label="edit the map" />
         </div>
       </header>
       <div className="relative min-h-80 flex-1 overflow-hidden rounded-sm border border-fg/25">
