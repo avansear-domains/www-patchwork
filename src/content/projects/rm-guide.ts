@@ -7,7 +7,7 @@ export const rmGuide: Project = {
   slug: "rm-guide",
   title: "the rm guide",
   year: 2025,
-  type: "writing",
+  type: "brand",
   depth: "shelf",
   line: "a handbook for codeday regional managers on running your own codeday. it never shipped, but i love the work that went into it.",
   cover: spread("ideas.webp", "the idea factory spread: brainstorming tips with a qr code"),

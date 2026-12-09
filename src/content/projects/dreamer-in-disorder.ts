@@ -4,7 +4,7 @@ export const dreamerInDisorder: Project = {
   slug: "dreamer-in-disorder",
   title: "dreamer in disorder",
   year: 2023,
-  type: "writing",
+  type: "made",
   depth: "shelf",
   line: "a published book of 17 poems i wrote, put together for a publishing contest.",
   cover: img("dreamer-in-disorder", "cover.webp", 473, 754, "the cover of dreamer in disorder"),

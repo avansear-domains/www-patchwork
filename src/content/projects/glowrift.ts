@@ -7,7 +7,7 @@ export const glowrift: Project = {
   slug: "glowrift",
   title: "glowrift: verdana",
   year: 2026,
-  type: "game",
+  type: "design",
   depth: "case study",
   line: "a pitch for an original first-person action rpg: four heroes with swappable powers, a planet covered in cyber forest, and a broken world tree to fix.",
   cover: slide("cover.webp", "glowrift: verdana title slide with the main characters"),

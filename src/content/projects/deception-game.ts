@@ -4,7 +4,7 @@ export const deceptionGame: Project = {
   slug: "deception-game",
   title: "deception game",
   year: 2024,
-  type: "game",
+  type: "made",
   depth: "shelf",
   line: "a tiny unity game for a class that's more than what it looks like.",
   cover: img("deception-game", "thumb.webp", 1280, 720, "a dim room with a tv, from the deception game"),
