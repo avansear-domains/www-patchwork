@@ -13,8 +13,8 @@ type StyleSpecification = maplibregl.StyleSpecification
 let libraryPromise: Promise<MapLibrary> | null = null
 const loadLibrary = (key: string) => (libraryPromise ??= MapLibrary.load(key).catch((e) => { libraryPromise = null; throw e }))
 
-// Arenarium's browser key. It's public by design (domain-restricted, shipped to every visitor), same one avansear.com uses.
-const TOKEN = process.env.NEXT_PUBLIC_ARENARIUM_TOKEN || "e69eb7ee71134b989c9c92036d501816"
+// Fallback: the old site\'s public browser key (only allows avansear.com). The page passes the env key in.
+const FALLBACK_TOKEN = "e69eb7ee71134b989c9c92036d501816"
 
 /**
  * OpenMapTiles Positron / Dark Matter (Carto-style visualization basemaps).
@@ -335,7 +335,8 @@ function isArenariumDomainError(e: unknown): boolean {
   return /invalid domain|valid domains/i.test(msg)
 }
 
-export function TravelogueMap({ rows }: { rows: TravelogueMarkerApiRow[] }) {
+export function TravelogueMap({ rows, token }: { rows: TravelogueMarkerApiRow[]; token?: string }) {
+  const TOKEN = token || FALLBACK_TOKEN
   const containerRef = useRef<HTMLDivElement | null>(null)
   const [errorKind, setErrorKind] = useState<'init' | 'domain' | null>(null)
 
@@ -482,7 +483,7 @@ export function TravelogueMap({ rows }: { rows: TravelogueMarkerApiRow[] }) {
       cancelled = true
       disposeMap()
     }
-  }, [rows])
+  }, [rows, TOKEN])
 
   const note = "absolute inset-0 grid place-items-center p-6 text-center text-sm opacity-80"
   if (!TOKEN) return <div className={note} role="status">the map needs NEXT_PUBLIC_ARENARIUM_TOKEN to load.</div>

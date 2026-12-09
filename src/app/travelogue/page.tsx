@@ -4,6 +4,7 @@ import { getMarkers } from "@/lib/travelogue";
 
 export const metadata: Metadata = { title: "travelogue · avan", description: "places i've been, and places i want to go" };
 export const revalidate = 600;
+export const dynamic = "force-dynamic"; // key read at request time, so changing it in vercel needs no rebuild
 
 const pill = "flex items-center gap-2 rounded-full border border-fg/30 px-3 py-1.5 text-xs";
 
@@ -33,7 +34,7 @@ export default async function Travelogue() {
         </div>
       </header>
       <div className="relative h-[72vh] min-h-[420px] overflow-hidden rounded-sm border border-fg/25">
-        <TravelogueMap rows={rows} />
+        <TravelogueMap rows={rows} token={process.env.ARENARIUM_TOKEN || process.env.NEXT_PUBLIC_ARENARIUM_TOKEN} />
       </div>
     </main>
   );
