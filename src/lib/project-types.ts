@@ -16,7 +16,7 @@ export type Block =
   | { kind: "video"; youtube: string; caption?: string } // a youtube video, by its id
   | { kind: "section"; title: string }; // a small section heading, like "process"
 
-export const PROJECT_TYPES = ["design", "research", "brand", "product", "memories", "made"] as const;
+export const PROJECT_TYPES = ["design", "research", "product", "memories", "made"] as const;
 export type ProjectType = (typeof PROJECT_TYPES)[number];
 export const BLOCK_KINDS = ["text", "image", "split", "gallery", "quote", "list", "cards", "video", "section"] as const;
 

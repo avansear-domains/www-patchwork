@@ -6,7 +6,7 @@ export const cdlko: Project = {
   slug: "codeday-lucknow",
   title: "codeday lucknow",
   year: 2025,
-  type: "brand",
+  type: "design",
   depth: "shelf",
   line: "the t-shirt for codeday lucknow 2025, and a sheet of stickers for 2026.",
   cover: i("mock.webp", 1600, 1143, "black t-shirt mockup, front and back"),

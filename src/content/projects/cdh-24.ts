@@ -7,7 +7,7 @@ export const cdh24: Project = {
   slug: "codeday-hyderabad",
   title: "codeday hyderabad 2024",
   year: 2024,
-  type: "brand",
+  type: "design",
   depth: "shelf",
   line: "i set the look for codeday hyderabad in its first few weeks, then left the team. they kept the design language all the way to the event.",
   cover: post("post-1.webp", "coming soon! codeday hyderabad 3.0 post in red and pink"),

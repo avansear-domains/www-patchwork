@@ -6,7 +6,7 @@ export const cdk24: Project = {
   slug: "codeday-kolkata",
   title: "codeday kolkata 2024",
   year: 2024,
-  type: "brand",
+  type: "design",
   depth: "shelf",
   line: "the identity kit for codeday kolkata: a howrah-bridge logo, a flock of ducks, award badges, stickers and tees.",
   cover: i("badges.webp", 1155, 1200, "four round award badges: special prize, best in class game, best in class app, best in show"),
