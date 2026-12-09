@@ -36,17 +36,14 @@ export function WorkList({ rows, pills = true }: { rows: WorkRow[]; pills?: bool
       <ul className="flex flex-col border-t border-fg/30">
         {shown.map((p) => (
           <li key={p.slug} className="border-b border-fg/30">
-            <Link href={`/${p.slug}`} className="grid grid-cols-[64px_minmax(0,1fr)] items-center gap-4 py-3 hover:bg-fg/5 md:grid-cols-[96px_minmax(0,1fr)_auto]">
+            <Link href={`/${p.slug}`} className="grid grid-cols-[64px_minmax(0,1fr)] items-center gap-4 py-3 hover:bg-fg/5 md:grid-cols-[96px_minmax(0,1fr)]">
               <Image src={p.cover.src} width={p.cover.w} height={p.cover.h} alt="" className="aspect-square w-full rounded-sm border border-fg/25 object-cover" sizes="96px" />
               <span className="flex flex-col gap-1">
                 <span className="font-medium">{p.title}</span>
                 <span className="text-sm leading-snug opacity-80">{p.line}</span>
-              </span>
-              <span className="col-start-2 font-mono text-xs opacity-70 md:col-start-auto md:text-right">
-                {p.year} · {p.type}
-                <span className="md:hidden"> · </span>
-                <br className="hidden md:inline" />
-                {p.depth}
+                <span className="pt-1 font-mono text-xs opacity-70">
+                  {p.year} · {p.type} · {p.depth}
+                </span>
               </span>
             </Link>
           </li>
