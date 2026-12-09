@@ -1,6 +1,6 @@
 // The site's one set of buttons. Every clickable box (links that look like buttons too) uses these,
 // so they share a height, padding, border and hover.
-//   solid    the main action on a screen ("all work", "save")
+//   solid    the main action on a screen ("all patchwork", "save")
 //   outline  everything else ("amazon", "delete", older/newer)
 //   dashed   owner-only or special actions (edit ✎, locked 🔒, + new)
 // icon: a square button holding a single glyph.

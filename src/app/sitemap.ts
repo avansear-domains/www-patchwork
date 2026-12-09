@@ -15,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
   return [
     page("", 1),
-    page("/work", 0.9),
+    page("/patchwork", 0.9),
     page("/writings", 0.8, writings[0]?.date),
     page("/musix", 0.6),
     page("/travelogue", 0.6),

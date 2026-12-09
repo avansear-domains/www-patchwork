@@ -8,8 +8,8 @@ export function Navbar() {
         avansear
       </Link>
       <div className="flex items-center gap-4 sm:gap-5">
-        <Link href="/work" className="text-sm">
-          work
+        <Link href="/patchwork" className="text-sm">
+          patchwork
         </Link>
         <Link href="/writings" className="text-sm">
           writings

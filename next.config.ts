@@ -21,8 +21,8 @@ const nextConfig: NextConfig = {
     return [
       ...moved("projects", OLD_PROJECTS),
       ...moved("archive", OLD_ARCHIVE),
-      { source: "/projects", destination: "/work", permanent: true },
-      { source: "/archive", destination: "/work", permanent: true },
+      { source: "/projects", destination: "/patchwork", permanent: true },
+      { source: "/work", destination: "/patchwork", permanent: true },
       { source: "/resume", destination: "/resume.pdf", permanent: false },
       { source: "/resume/pdf", destination: "/resume.pdf", permanent: true },
       // the font downloads on /my-fonts moved to R2

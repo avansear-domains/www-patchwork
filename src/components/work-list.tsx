@@ -9,6 +9,19 @@ import { PROJECT_TYPES, type Img, type ProjectType } from "@/lib/project-types";
 
 export type WorkRow = { slug: string; title: string; line: string; year: number; type: ProjectType; depth: string; cover: Img };
 
+// A whole listing page (/patchwork, /archive): title, count, pills and the list.
+export function ProjectIndex({ title, projects }: { title: string; projects: (WorkRow & Record<string, unknown>)[] }) {
+  return (
+    <main className="page flex flex-col gap-6 pt-6 pb-16">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h1 className="text-2xl font-semibold tracking-tighter">{title}</h1>
+        <span className="font-mono text-xs opacity-70">{projects.length} {projects.length === 1 ? "thing" : "things"}, newest first</span>
+      </div>
+      <WorkList rows={projects.map(({ slug, title, line, year, type, depth, cover }) => ({ slug, title, line, year, type, depth, cover }))} />
+    </main>
+  );
+}
+
 export function WorkList({ rows }: { rows: WorkRow[] }) {
   const [hidden, setHidden] = useState<ProjectType[]>([]);
   const types = PROJECT_TYPES.filter((t) => rows.some((r) => r.type === t));

@@ -8,7 +8,8 @@ import { upload } from "@/lib/r2";
 
 function refresh(slug: string) {
   revalidatePath(`/${slug}`);
-  revalidatePath("/work");
+  revalidatePath("/patchwork");
+  revalidatePath("/archive");
   revalidatePath("/");
 }
 

@@ -19,8 +19,8 @@ export const skybound: Project = {
     {
       kind: "split",
       heading: "one mark on everything",
-      body: ["the collapse city logo goes on the back of the coins, the cards, the materials and the boards themselves, so every piece reads as part of the same set."],
-      img: i("logo.webp", 1200, 1200, "collapse city logo, white pixel lettering on black"),
+      body: ["the skybound logo goes on the back of the coins, the cards, the materials and the boards themselves, so every piece reads as part of the same set."],
+      img: i("logo.webp", 1200, 1200, "skybound logo, white pixel lettering on black"),
       imgW: 380,
     },
     {

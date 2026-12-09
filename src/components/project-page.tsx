@@ -172,8 +172,8 @@ export function ProjectPage({ p }: { p: Project }) {
             </ButtonLink>
           ))}
           <EditButton href={p.editHref ?? `/cms/p/${p.slug}`} />
-          <ButtonLink href="/work" variant="solid">
-            all work
+          <ButtonLink href={p.unlisted ? "/archive" : "/patchwork"} variant="solid">
+            {p.unlisted ? "the archive" : "all patchwork"}
           </ButtonLink>
         </div>
       </section>
