@@ -15,7 +15,7 @@ export default function BeyondPage() {
         <h1 className="text-2xl font-semibold tracking-tighter">beyond</h1>
         <p className="opacity-80">random projects i end up doing</p>
       </header>
-      <Beyond cards={cards} className="pt-8" />
+      <Beyond cards={cards} className="pt-6" />
     </main>
   );
 }

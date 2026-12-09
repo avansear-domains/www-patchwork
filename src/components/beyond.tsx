@@ -8,7 +8,7 @@ export const HOME_CARDS: Card[] = [
   { title: "beyond", note: "everything else", href: "/beyond" },
 ];
 
-export function Beyond({ cards = HOME_CARDS, className = "pt-16" }: { cards?: Card[]; className?: string }) {
+export function Beyond({ cards = HOME_CARDS, className = "pt-6" }: { cards?: Card[]; className?: string }) {
   return (
     <section id="beyond" className={`page grid grid-cols-2 gap-2 md:grid-cols-4 ${className}`}>
       {cards.map((l) => {
