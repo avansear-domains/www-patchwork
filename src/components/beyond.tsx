@@ -2,7 +2,7 @@
 export type Card = { title: string; note: string; href: string };
 
 export const HOME_CARDS: Card[] = [
-  { title: "writings", note: "poems, essays, thoughts", href: "/writings" },
+  { title: "writings", note: "thoughts", href: "/writings" },
   { title: "musix", note: "my fav songs :D", href: "/musix" },
   { title: "travelogue", note: "the map", href: "/travelogue" },
   { title: "beyond", note: "everything else", href: "/beyond" },
