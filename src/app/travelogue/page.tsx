@@ -34,7 +34,7 @@ export default async function Travelogue() {
         </div>
       </header>
       <div className="relative h-[72vh] min-h-[420px] overflow-hidden rounded-sm border border-fg/25">
-        <TravelogueMap rows={rows} token={process.env.ARENARIUM_TOKEN || process.env.NEXT_PUBLIC_ARENARIUM_TOKEN} />
+        <TravelogueMap rows={rows} token={process.env.NEXT_PUBLIC_ARENARIUM_KEY || process.env.ARENARIUM_TOKEN || process.env.NEXT_PUBLIC_ARENARIUM_TOKEN} />
       </div>
     </main>
   );
