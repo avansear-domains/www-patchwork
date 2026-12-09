@@ -3,22 +3,16 @@ import { ThemeSwitcher } from "@/components/theme-switcher";
 
 export function Navbar() {
   return (
-    <nav className="page flex items-center justify-between py-4">
+    <nav className="page flex items-center justify-between gap-4 py-4">
       <Link href="/" className="font-medium">
         avansear
       </Link>
-      <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
+      <div className="flex items-center gap-4 sm:gap-5">
         <Link href="/work" className="text-sm">
           work
         </Link>
         <Link href="/writings" className="text-sm">
           writings
-        </Link>
-        <Link href="/musix" className="text-sm">
-          musix
-        </Link>
-        <Link href="/beyond" className="text-sm">
-          beyond
         </Link>
         <ThemeSwitcher />
       </div>

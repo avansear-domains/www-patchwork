@@ -5,6 +5,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { Chip } from "@/components/button";
 
 export type IndexRow = {
   key: string;
@@ -35,15 +36,9 @@ export function IndexList({ id, heading, note, rows, filters = true, className =
       {chips.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {chips.map((t) => (
-            <button
-              key={t}
-              type="button"
-              aria-pressed={filter === t}
-              onClick={() => setFilter(t)}
-              className="min-h-8 cursor-pointer rounded-full border border-fg px-3 text-[13px] aria-pressed:bg-fg aria-pressed:text-bg"
-            >
+            <Chip key={t} aria-pressed={filter === t} onClick={() => setFilter(t)}>
               {t} <span className="opacity-70">{t === "all" ? rows.length : rows.filter((r) => r.group === t).length}</span>
-            </button>
+            </Chip>
           ))}
         </div>
       )}
@@ -86,7 +81,7 @@ export function IndexList({ id, heading, note, rows, filters = true, className =
                     ) : (
                       <Image src={r.img.src} width={r.img.w} height={r.img.h} alt={r.img.alt} sizes="288px" className={`${square ? "aspect-square" : "aspect-4/3"} ${box} max-w-full rounded-sm border border-fg/25 object-cover`} />
                     ))}
-                  <div className="flex max-w-lg flex-[1_1_260px] flex-col gap-3">
+                  <div className="flex flex-[1_1_260px] flex-col gap-3">
                     <p className="leading-relaxed">{r.text}</p>
                     {link}
                   </div>

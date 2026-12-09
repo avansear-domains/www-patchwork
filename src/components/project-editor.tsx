@@ -7,9 +7,10 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { resetProject, saveProject, uploadImage } from "@/app/cms/p/actions";
 import { BLOCK_KINDS, PROJECT_TYPES, type Block, type Img, type Project } from "@/lib/project-types";
+import { buttonClass } from "@/components/button";
 
 const input = "w-full border border-fg/60 bg-bg px-2 py-1.5";
-const btn = "inline-flex min-h-9 cursor-pointer items-center border border-fg px-3 text-sm disabled:cursor-default disabled:opacity-40";
+const btn = buttonClass();
 const small = "font-mono text-[11px] opacity-70";
 
 type Set<T> = (next: T) => void;
@@ -395,7 +396,7 @@ export function ProjectEditor({ initial, edited: wasEdited }: { initial: Project
 
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-fg/30 bg-bg/95 backdrop-blur">
         <div className="page flex flex-wrap items-center gap-3 py-3">
-          <button type="button" onClick={save} disabled={pending || !dirty} className={`${btn} bg-fg text-bg`}>
+          <button type="button" onClick={save} disabled={pending || !dirty} className={buttonClass({ variant: "solid" })}>
             {pending ? "saving…" : "save"}
           </button>
           {edited && (

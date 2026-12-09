@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { TravelogueMap } from "@/components/travelogue-map";
 import { getMarkers } from "@/lib/travelogue";
+import { EditButton } from "@/components/button";
 
 export const metadata: Metadata = { title: "travelogue · avan", description: "places i've been, and places i want to go", alternates: { canonical: "/travelogue" } };
 export const revalidate = 600;
@@ -31,9 +31,7 @@ export default async function Travelogue() {
           <span className={pill}>
             <span className="text-[15px] leading-none" aria-hidden>★</span> wishes <span className="tabular-nums">{wishes}</span>
           </span>
-          <Link href="/cms/travelogue" aria-label="edit the map" title="edit the map" className="inline-flex size-9 items-center justify-center border border-dashed border-fg">
-            <span aria-hidden>✎</span>
-          </Link>
+          <EditButton href="/cms/travelogue" label="edit the map" />
         </div>
       </header>
       <div className="relative h-[72vh] min-h-[420px] overflow-hidden rounded-sm border border-fg/25">

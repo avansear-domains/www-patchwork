@@ -7,17 +7,22 @@
   --color-fg: var(--fg-color);
 }
 
+/* Reserve the scrollbar's space on every page, so short pages don't sit 8px off from long ones. */
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   background-color: var(--bg-color);
   color: var(--fg-color);
 }
 
-/* Shared page column: nav, intro, grid and cms all align to this. */
+/* The one page column: the navbar and every page's content use exactly this width. Don't narrow it per page. */
 @utility page {
   @apply mx-auto w-full max-w-6xl px-6;
 }
 
-/* Writings: the posts are plain HTML from the old site's repo. */
+/* Writings: the posts are plain HTML, written in /cms/w. */
 .writing a { text-decoration: underline; text-underline-offset: 4px; }
 .writing h1 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; margin: 1.5rem 0 0.5rem; }
 .writing img { max-width: 100%; height: auto; border-radius: 0.125rem; }

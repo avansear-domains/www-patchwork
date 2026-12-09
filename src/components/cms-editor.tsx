@@ -4,9 +4,10 @@ import Image from "next/image";
 import { useState } from "react";
 import { deleteWork, saveWork } from "@/app/cms/actions";
 import { GRID_COLS, MUSIX_SLOT, SLOT_COUNT, type ImageItem, type Work } from "@/lib/types";
+import { buttonClass } from "@/components/button";
 
 const input = "w-full border-2 border-fg bg-bg px-2 py-1";
-const btn = "border-2 border-fg px-3 py-1 cursor-pointer";
+const btn = buttonClass();
 
 function SlotGrid({
   works,
@@ -237,7 +238,7 @@ function WorkForm({ works, work, slot: initialSlot }: { works: Work[]; work?: Wo
       )}
 
       <div className="flex gap-2">
-        <button type="submit" className={`${btn} bg-fg text-bg`}>Save</button>
+        <button type="submit" className={buttonClass({ variant: "solid" })}>Save</button>
         {work && (
           <button type="submit" formAction={deleteWork} className={btn} onClick={(e) => { if (!confirm(`Delete “${work.title}” and its files?`)) e.preventDefault(); }}>
             Delete

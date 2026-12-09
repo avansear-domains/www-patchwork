@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { IndexList, type IndexRow } from "@/components/index-list";
 import { getWritings } from "@/lib/writings";
+import { ButtonLink } from "@/components/button";
 
 export const metadata: Metadata = {
   title: "writings · avan",
@@ -29,9 +30,9 @@ export default async function Writings() {
       <header className="page flex flex-col gap-2">
         <div className="flex items-center justify-between gap-3">
           <h1 className="text-2xl font-semibold tracking-tighter">writings</h1>
-          <Link href="/cms/w/new" aria-label="write something new" title="write something new" className="inline-flex size-11 items-center justify-center border border-dashed border-fg">
+          <ButtonLink href="/cms/w/new" variant="dashed" icon aria-label="write something new" title="write something new">
             <span aria-hidden>+</span>
-          </Link>
+          </ButtonLink>
         </div>
         <p className="opacity-80">
           all the stuff i&apos;ve written :D there&apos;s an{" "}

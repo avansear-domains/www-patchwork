@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { Block, Img, Project } from "@/lib/project-types";
+import { ButtonLink, EditButton } from "@/components/button";
 
 const mono = "font-mono text-xs opacity-70";
 const body = "text-base leading-relaxed opacity-90";
@@ -38,7 +38,7 @@ function BlockView({ b }: { b: Block }) {
       return <h2 className="pt-6 text-sm font-medium">{b.title}</h2>;
     case "text":
       return (
-        <div className="flex max-w-3xl flex-col gap-2.5">
+        <div className="flex flex-col gap-2.5">
           <Heading label={b.label} heading={b.heading} />
           <Paras body={b.body} />
         </div>
@@ -96,14 +96,14 @@ function BlockView({ b }: { b: Block }) {
       );
     case "quote":
       return (
-        <blockquote className="max-w-3xl border-l-2 border-fg py-1 pl-5 text-lg leading-relaxed opacity-90">
+        <blockquote className="border-l-2 border-fg py-1 pl-5 text-lg leading-relaxed opacity-90">
           {b.text}
           {b.by && <span className="mt-2 block text-sm opacity-70">{b.by}</span>}
         </blockquote>
       );
     case "list":
       return (
-        <div className="flex max-w-3xl flex-col gap-3">
+        <div className="flex flex-col gap-3">
           {b.heading && <h3 className="text-sm font-medium">{b.heading}</h3>}
           <ul className="list-disc pl-5 leading-loose opacity-90">
             {b.items.map((t) => (
@@ -133,7 +133,7 @@ export function ProjectPage({ p }: { p: Project }) {
   return (
     <main className="page flex flex-col gap-14 pt-6 pb-16">
       <header className="flex flex-col gap-7">
-        <div className="flex max-w-3xl flex-col gap-3">
+        <div className="flex flex-col gap-3">
           <span className={mono}>
             {p.depth} · {p.type} · {p.year}
           </span>
@@ -158,25 +158,23 @@ export function ProjectPage({ p }: { p: Project }) {
       ))}
 
       {p.locked && (
-        <Link href={p.locked.href} className="inline-flex min-h-11 w-fit items-center gap-2 border border-dashed border-fg px-4.5 text-sm">
+        <ButtonLink href={p.locked.href} variant="dashed" className="w-fit">
           <span aria-hidden>🔒</span> {p.locked.label}
-        </Link>
+        </ButtonLink>
       )}
 
       <section className="flex flex-col gap-10 border-t border-fg/30 pt-10 md:flex-row md:items-center">
         {p.outro && <p className="flex-1 text-xl leading-normal opacity-90">{p.outro}</p>}
         <div className="flex flex-wrap gap-3 text-sm">
           {p.links?.map((l) => (
-            <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center border border-fg px-4.5">
+            <ButtonLink key={l.href} href={l.href}>
               {l.label}
-            </a>
+            </ButtonLink>
           ))}
-          <Link href={p.editHref ?? `/cms/p/${p.slug}`} aria-label="edit this page" title="edit this page" className="inline-flex size-11 items-center justify-center border border-dashed border-fg">
-            <span aria-hidden>✎</span>
-          </Link>
-          <Link href="/work" className="inline-flex min-h-11 items-center bg-fg px-4.5 text-bg">
+          <EditButton href={p.editHref ?? `/cms/p/${p.slug}`} />
+          <ButtonLink href="/work" variant="solid">
             all work
-          </Link>
+          </ButtonLink>
         </div>
       </section>
 

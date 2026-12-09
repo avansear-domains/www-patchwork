@@ -9,14 +9,15 @@ import { deleteLink, deleteWriting, saveLink, saveMarkers, saveWriting } from "@
 import type { ShortLink } from "@/lib/redirects";
 import type { Marker } from "@/lib/travelogue";
 import type { Writing } from "@/lib/writings";
+import { buttonClass } from "@/components/button";
 
 const input = "w-full border-2 border-fg bg-bg px-2 py-1";
-const btn = "inline-flex min-h-11 items-center border border-fg px-4 text-sm cursor-pointer disabled:opacity-50";
-const primary = "inline-flex min-h-11 items-center bg-fg px-4 text-sm text-bg cursor-pointer disabled:opacity-50";
+const btn = buttonClass();
+const primary = buttonClass({ variant: "solid" });
 
 function Shell({ title, back, children }: { title: string; back: { href: string; label: string }; children: React.ReactNode }) {
   return (
-    <main className="page flex max-w-4xl flex-col gap-6 pt-6 pb-16">
+    <main className="page flex flex-col gap-6 pt-6 pb-16">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold tracking-tighter">{title}</h1>
         <Link href={back.href} className={btn}>{back.label}</Link>

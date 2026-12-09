@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { SOCIALS } from "@/lib/site";
 
 export function Footer() {
@@ -12,9 +11,6 @@ export function Footer() {
       <a href="/resume.pdf" target="_blank" className="underline underline-offset-4">
         resume <span aria-hidden>↗</span>
       </a>
-      <Link href="/rss" prefetch={false} className="underline underline-offset-4">
-        rss
-      </Link>
     </footer>
   );
 }

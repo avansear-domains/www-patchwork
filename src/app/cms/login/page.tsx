@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { cmsEnabled, isAuthed } from "@/lib/auth";
 import { login } from "./actions";
+import { Button } from "@/components/button";
 
 export const dynamic = "force-dynamic";
 
@@ -25,9 +26,9 @@ export default async function LoginPage({ searchParams }: PageProps<"/cms/login"
           className="w-full border-2 border-fg bg-bg px-2 py-1"
         />
         {error && <span className="text-sm">wrong key</span>}
-        <button type="submit" className="border-2 border-fg bg-fg px-3 py-1 text-bg cursor-pointer">
+        <Button type="submit" variant="solid">
           enter
-        </button>
+        </Button>
       </form>
     </main>
   );
