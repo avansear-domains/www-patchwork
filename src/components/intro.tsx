@@ -1,3 +1,5 @@
+import { tagline } from "@/lib/site";
+
 export function Intro() {
   return (
     <section className="page pt-6 pb-6">
@@ -7,10 +9,7 @@ export function Intro() {
           sear (vishruth)
         </span>
       </h1>
-      <p>
-        high functioning insomniac. 20 y/o weirdo who does things based on
-        instincts and intuition.
-      </p>
+      <p>{tagline()}</p>
     </section>
   );
 }
