@@ -17,7 +17,6 @@ export function age(now = new Date()) {
 
 // The one-line intro on the home page; use this anywhere the age is mentioned.
 export const tagline = () => `high functioning insomniac. ${age()} y/o weirdo who does things based on instincts and intuition.`;
-export const SITE_DESCRIPTION = "avan's portfolio: product and ux design, research, games, writing and things i made.";
 
 // The footer's links, in its order; /lost and the json-ld read this too, so change it here only.
 // "tucked" links hide behind the footer's "slavery" toggle.

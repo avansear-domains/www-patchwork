@@ -5,7 +5,7 @@ import { Geist } from "next/font/google";
 import Script from "next/script";
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIALS } from "@/lib/site";
+import { SITE_NAME, SITE_URL, SOCIALS, tagline } from "@/lib/site";
 import { THEME_KEY, darkTheme, lightTheme, themeCss } from "@/lib/themes";
 import "./globals.css";
 
@@ -16,10 +16,11 @@ const geist = Geist({
 
 const ogImage = { url: "/og", width: 1200, height: 630, alt: "avan's portfolio" };
 
-export const metadata: Metadata = {
+// A function, not a constant, so the age in the tagline is recomputed whenever pages refresh.
+export const generateMetadata = (): Metadata => ({
   metadataBase: new URL(SITE_URL),
   title: { default: "avan", template: "%s" },
-  description: SITE_DESCRIPTION,
+  description: tagline(),
   applicationName: SITE_NAME,
   authors: [{ name: "avan sear", url: SITE_URL }],
   creator: "avan sear",
@@ -36,20 +37,20 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   openGraph: {
     title: "i'm avan",
-    description: SITE_DESCRIPTION,
+    description: tagline(),
     siteName: "avan's portfolio",
     url: SITE_URL,
     locale: "en_US",
     type: "website",
     images: [ogImage],
   },
-  twitter: { card: "summary_large_image", title: "i'm avan", description: SITE_DESCRIPTION, images: [ogImage.url] },
+  twitter: { card: "summary_large_image", title: "i'm avan", description: tagline(), images: [ogImage.url] },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 },
   },
-};
+});
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, colorScheme: "light dark" };
 
