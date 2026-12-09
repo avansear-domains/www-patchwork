@@ -8,7 +8,7 @@ export const HOME_CARDS: Card[] = [
   { title: "beyond", note: "everything else", href: "/beyond" },
 ];
 
-// Same columns and gap as the home grid, so on the home page they read as its last row.
+// Same columns, gap and invisible 2px border as the home grid tiles, so on the home page they read as its last row.
 export function Beyond({ cards = HOME_CARDS, className = "pt-2" }: { cards?: Card[]; className?: string }) {
   return (
     <section id="beyond" className={`page grid grid-cols-2 gap-2 sm:grid-cols-4 ${className}`}>
@@ -19,7 +19,7 @@ export function Beyond({ cards = HOME_CARDS, className = "pt-2" }: { cards?: Car
             key={l.title}
             href={l.href}
             {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="flex flex-col gap-1.5 bg-fg p-4.5 text-bg transition-opacity hover:opacity-85"
+            className="flex flex-col gap-1.5 border-2 border-transparent bg-fg bg-clip-padding p-4 text-bg transition-opacity hover:opacity-85"
           >
             <span className="text-[15px] font-medium">
               {l.title}
