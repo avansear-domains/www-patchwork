@@ -489,13 +489,13 @@ export function TravelogueMap({ rows, token }: { rows: TravelogueMarkerApiRow[];
   if (!TOKEN) return <div className={note} role="status">the map needs NEXT_PUBLIC_ARENARIUM_KEY to load.</div>
   if (errorKind === 'domain')
     return (
-      <div className={note} role="alert">
+      <div key={errorKind} className={note} role="alert">
         the map key doesn&apos;t allow this domain yet. add it to the key&apos;s allowed domains in the arenarium dashboard.
       </div>
     )
   if (errorKind === 'init')
     return (
-      <div className={note} role="alert">
+      <div key={errorKind} className={note} role="alert">
         the map couldn&apos;t load. an ad blocker can block it; try turning it off for this site.
       </div>
     )
