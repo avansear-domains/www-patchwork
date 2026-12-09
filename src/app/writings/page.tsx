@@ -28,7 +28,7 @@ export default async function Writings() {
   return (
     <main className="flex flex-col pt-6 pb-16">
       <header className="page flex flex-col gap-2">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex items-start justify-between gap-3">
           <h1 className="text-2xl font-semibold tracking-tighter">writings</h1>
           <ButtonLink href="/cms/w/new" variant="dashed" icon aria-label="write something new" title="write something new">
             <span aria-hidden>+</span>
