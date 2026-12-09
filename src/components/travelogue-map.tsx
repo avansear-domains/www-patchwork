@@ -278,13 +278,11 @@ function buildMarkersFromRows(rows: TravelogueMarkerApiRow[]): MapMarkerOptions[
           filter: tooltipShadow(appearance),
         },
       },
+      // Zoomed out, markers shrink to pins: plain dots, no glyph (a star doesn't fit and spills out).
+      // Visited is a filled dot, a wish is a hollow one.
       pin: {
-        element: glyph,
-        dimensions: { radius: 7, stroke: 2 },
-        style: {
-          background: dark,
-          stroke: light,
-        },
+        dimensions: { radius: 5, stroke: 2 },
+        style: isWishes ? { background: light, stroke: dark } : { background: dark, stroke: light },
       },
       popup: {
         element: getMarkerPopupElement(
@@ -335,7 +333,16 @@ function isArenariumDomainError(e: unknown): boolean {
   return /invalid domain|valid domains/i.test(msg)
 }
 
-export function TravelogueMap({ rows, token }: { rows: TravelogueMarkerApiRow[]; token?: string }) {
+export type MarkerKind = 'visited' | 'wishes'
+
+export function TravelogueMap({ rows, token, hidden = [] }: { rows: TravelogueMarkerApiRow[]; token?: string; hidden?: MarkerKind[] }) {
+  // The live manager and every marker's options, so the legend toggles can show/hide markers without rebuilding the map.
+  const managerRef = useRef<MapManager | null>(null)
+  const markersRef = useRef<{ kind: MarkerKind; options: MapMarkerOptions }[]>([])
+  const hiddenRef = useRef(hidden)
+  useEffect(() => {
+    hiddenRef.current = hidden
+  })
   const TOKEN = token || FALLBACK_TOKEN
   const containerRef = useRef<HTMLDivElement | null>(null)
   const [errorKind, setErrorKind] = useState<'init' | 'domain' | null>(null)
@@ -366,6 +373,7 @@ export function TravelogueMap({ rows, token }: { rows: TravelogueMarkerApiRow[];
       themeObserver = null
       detachResize?.()
       detachResize = null
+      managerRef.current = null
       try {
         manager?.dispose()
       } catch {
@@ -453,7 +461,10 @@ export function TravelogueMap({ rows, token }: { rows: TravelogueMarkerApiRow[];
         }
 
         manager = mapManager
-        await mapManager.insertMarkers(buildMarkersFromRows(markerRows))
+        managerRef.current = mapManager
+        const options = buildMarkersFromRows(markerRows)
+        markersRef.current = options.map((o, i) => ({ kind: normalizeMarkerType(markerRows[i].marker_type), options: o }))
+        await mapManager.insertMarkers(markersRef.current.filter((m) => !hiddenRef.current.includes(m.kind)).map((m) => m.options))
         map?.resize()
 
         if (cancelled || generation !== mapInitGeneration) {
@@ -484,6 +495,23 @@ export function TravelogueMap({ rows, token }: { rows: TravelogueMarkerApiRow[];
       disposeMap()
     }
   }, [rows, TOKEN])
+
+  const hiddenKey = hidden.join(',')
+  useEffect(() => {
+    const m = managerRef.current
+    if (!m) return
+    const off = hiddenKey ? hiddenKey.split(',') : []
+    const show = markersRef.current.filter((x) => !off.includes(x.kind))
+    const hide = markersRef.current.filter((x) => off.includes(x.kind))
+    void (async () => {
+      try {
+        if (hide.length) await m.removeMarkers(hide.map((x) => x.options.id))
+        if (show.length) await m.insertMarkers(show.map((x) => x.options))
+      } catch (e) {
+        console.error('travelogue toggle:', e)
+      }
+    })()
+  }, [hiddenKey])
 
   const note = "absolute inset-0 grid place-items-center p-6 text-center text-sm opacity-80"
   if (!TOKEN) return <div className={note} role="status">the map needs NEXT_PUBLIC_ARENARIUM_KEY to load.</div>
