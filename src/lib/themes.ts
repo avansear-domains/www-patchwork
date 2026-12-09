@@ -10,7 +10,7 @@ export const themes: Theme[] = [
   { name: "noire", bg: "#0f0f0e", fg: "#f196e5" },
   { name: "sage", bg: "#e8efdc", fg: "#285024" },
   { name: "rosie", bg: "#9e2b25", fg: "#ffe8e4" },
-  { name: "peach", bg: "#FFF6EF", fg: "#C9380F" },
+  { name: "peach", bg: "#FFF0E4", fg: "#C9380F" },
 ];
 
 export const defaultTheme = themes[0].name;
