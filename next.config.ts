@@ -10,7 +10,7 @@ const OLD_PROJECTS: Record<string, string> = {
 };
 const OLD_ARCHIVE: Record<string, string> = {
   addiction: "addiction-video", deception: "deception-game", dreamer: "dreamer-in-disorder", earsketch: "random-music-project",
-  foam_core: "foam-core", nuclear: "nuclear", portfolio: "",
+  foam_core: "foam-core", nuclear: "nuclear", portfolio: "og-website",
 };
 
 const nextConfig: NextConfig = {

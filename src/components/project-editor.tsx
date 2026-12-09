@@ -4,10 +4,11 @@
 // Saving writes the whole page to R2 (projects.json); "reset" goes back to the version in code.
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { resetProject, saveProject, uploadImage } from "@/app/cms/p/actions";
 import { BLOCK_KINDS, PROJECT_TYPES, type Block, type Img, type Project } from "@/lib/project-types";
-import { buttonClass } from "@/components/button";
+import { Button, buttonClass } from "@/components/button";
 
 const input = "w-full border border-fg/60 bg-bg px-2 py-1.5";
 const btn = buttonClass();
@@ -272,7 +273,8 @@ function BlockFields({ slug, b, set }: { slug: string; b: Block; set: Set<Block>
   }
 }
 
-export function ProjectEditor({ initial, edited: wasEdited }: { initial: Project; edited: boolean }) {
+export function ProjectEditor({ initial, edited: wasEdited, madeHere = false }: { initial: Project; edited: boolean; madeHere?: boolean }) {
+  const router = useRouter();
   const [p, setP] = useState(initial);
   const [rev, setRev] = useState(0); // bumps to remount fields after a reset
   const [edited, setEdited] = useState(wasEdited);
@@ -309,6 +311,14 @@ export function ProjectEditor({ initial, edited: wasEdited }: { initial: Project
       }
     });
   const reset = () => {
+    if (madeHere) {
+      if (!confirm(`delete /${p.slug} for good? this can't be undone.`)) return;
+      start(async () => {
+        await resetProject(p.slug);
+        router.push("/patchwork");
+      });
+      return;
+    }
     if (!confirm("throw away all edits to this page and go back to the original?")) return;
     start(async () => {
       const orig = await resetProject(p.slug);
@@ -348,6 +358,18 @@ export function ProjectEditor({ initial, edited: wasEdited }: { initial: Project
               <option>shelf</option>
             </select>
           </label>
+        </div>
+        <div className="flex flex-col gap-1">
+          <span className={small}>where it&apos;s listed</span>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="where it's listed">
+            <Button variant={p.unlisted ? "outline" : "solid"} aria-pressed={!p.unlisted} onClick={() => up({ unlisted: undefined })}>
+              patchwork
+            </Button>
+            <Button variant={p.unlisted ? "solid" : "outline"} aria-pressed={!!p.unlisted} onClick={() => up({ unlisted: true })}>
+              archive
+            </Button>
+          </div>
+          <span className={small}>archive: only on /archive, left out of the sitemap and search engines. the page still opens by its link.</span>
         </div>
         <Field label="the one sentence (shows in the index and under the title)" area rows={2} value={p.line} onChange={(line) => up({ line })} />
         <ImageField slug={p.slug} label="cover picture" img={p.cover} onChange={(cover) => up({ cover })} />
@@ -401,7 +423,7 @@ export function ProjectEditor({ initial, edited: wasEdited }: { initial: Project
           </button>
           {edited && (
             <button type="button" onClick={reset} disabled={pending} className={btn}>
-              reset to original
+              {madeHere ? "delete this project" : "reset to original"}
             </button>
           )}
           <span className="text-sm opacity-80" role="status">{msg || (dirty ? "unsaved changes" : "")}</span>

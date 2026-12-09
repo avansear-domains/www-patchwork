@@ -76,7 +76,8 @@ export async function getOriginal(slug: string): Promise<Project | undefined> {
 export const getAllProjects = cache(async (): Promise<Project[]> => {
   const [works, edits] = await Promise.all([getWorks().catch(() => [] as Work[]), getEdits()]);
   const base = [...written, ...works.map(fromWork).filter((p): p is Project => !!p)];
-  return base.map((p) => edits[p.slug] ?? p).sort((a, b) => b.year - a.year);
+  const made = Object.values(edits).filter((e) => !base.some((p) => p.slug === e.slug)); // made in /cms/p/new
+  return [...base.map((p) => edits[p.slug] ?? p), ...made].sort((a, b) => b.year - a.year);
 });
 
 export async function getProjectBySlug(slug: string) {

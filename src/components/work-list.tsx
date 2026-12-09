@@ -10,26 +10,29 @@ import { PROJECT_TYPES, type Img, type ProjectType } from "@/lib/project-types";
 export type WorkRow = { slug: string; title: string; line: string; year: number; type: ProjectType; depth: string; cover: Img };
 
 // A whole listing page (/patchwork, /archive): title, count, pills and the list.
-export function ProjectIndex({ title, projects }: { title: string; projects: (WorkRow & Record<string, unknown>)[] }) {
+export function ProjectIndex({ title, projects, pills = true, action }: { title: string; projects: (WorkRow & Record<string, unknown>)[]; pills?: boolean; action?: React.ReactNode }) {
   return (
     <main className="page flex flex-col gap-6 pt-6 pb-16">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tighter">{title}</h1>
-        <span className="font-mono text-xs opacity-70">{projects.length} {projects.length === 1 ? "thing" : "things"}, newest first</span>
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-col gap-2">
+          <h1 className="text-2xl font-semibold tracking-tighter">{title}</h1>
+          <span className="font-mono text-xs opacity-70">{projects.length} {projects.length === 1 ? "thing" : "things"}, newest first</span>
+        </div>
+        {action}
       </div>
-      <WorkList rows={projects.map(({ slug, title, line, year, type, depth, cover }) => ({ slug, title, line, year, type, depth, cover }))} />
+      <WorkList pills={pills} rows={projects.map(({ slug, title, line, year, type, depth, cover }) => ({ slug, title, line, year, type, depth, cover }))} />
     </main>
   );
 }
 
-export function WorkList({ rows }: { rows: WorkRow[] }) {
+export function WorkList({ rows, pills = true }: { rows: WorkRow[]; pills?: boolean }) {
   const [hidden, setHidden] = useState<ProjectType[]>([]);
   const types = PROJECT_TYPES.filter((t) => rows.some((r) => r.type === t));
   const shown = rows.filter((r) => !hidden.includes(r.type));
 
   return (
     <>
-      <FilterPills label="show types" groups={types} counts={Object.fromEntries(types.map((t) => [t, rows.filter((r) => r.type === t).length]))} hidden={hidden} setHidden={(h) => setHidden(h as ProjectType[])} />
+      {pills && <FilterPills label="show types" groups={types} counts={Object.fromEntries(types.map((t) => [t, rows.filter((r) => r.type === t).length]))} hidden={hidden} setHidden={(h) => setHidden(h as ProjectType[])} />}
       <ul className="flex flex-col border-t border-fg/30">
         {shown.map((p) => (
           <li key={p.slug} className="border-b border-fg/30">
@@ -41,7 +44,8 @@ export function WorkList({ rows }: { rows: WorkRow[] }) {
               </span>
               <span className="col-start-2 font-mono text-xs opacity-70 md:col-start-auto md:text-right">
                 {p.year} · {p.type}
-                <br />
+                <span className="md:hidden"> · </span>
+                <br className="hidden md:inline" />
                 {p.depth}
               </span>
             </Link>

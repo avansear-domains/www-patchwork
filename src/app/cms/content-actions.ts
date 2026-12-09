@@ -1,5 +1,6 @@
 "use server";
 
+import { RESERVED } from "@/lib/reserved";
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { requireAuth } from "@/lib/auth";
@@ -9,7 +10,6 @@ import { writeMarkers, type Marker } from "@/lib/travelogue";
 import { getWritings, SLUG_RE, writeWritings, type Writing } from "@/lib/writings";
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const RESERVED = new Set(["work", "patchwork", "archive", "writings", "musix", "travelogue", "beyond", "cms", "vault", "api", "resume", "curlyhair", "lost", "redirects", "rss", "sitemap.xml", "robots.txt", "og"]);
 
 /* ---------- writings ---------- */
 

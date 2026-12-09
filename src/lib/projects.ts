@@ -25,7 +25,8 @@ import { dreamerInDisorder } from "@/content/projects/dreamer-in-disorder";
 import { addictionVideo } from "@/content/projects/addiction-video";
 import { deceptionGame } from "@/content/projects/deception-game";
 import { randomMusicProject } from "@/content/projects/random-music-project";
+import { ogWebsite } from "@/content/projects/og-website";
 
-export const projects: Project[] = [eeb375, glowrift, stardewGur, si303, si350, nuclear, si394, umGpt, byteClub, cdh24, cdk24, cdlko, codedayBottle, rmGuide, skybound, colorGrid, plasterMoulds, worstRemote, myFonts, foamCore, dreamerInDisorder, addictionVideo, deceptionGame, randomMusicProject].sort((a, b) => b.year - a.year);
+export const projects: Project[] = [eeb375, glowrift, stardewGur, si303, si350, nuclear, si394, umGpt, byteClub, cdh24, cdk24, cdlko, codedayBottle, rmGuide, skybound, colorGrid, plasterMoulds, worstRemote, myFonts, foamCore, dreamerInDisorder, addictionVideo, deceptionGame, randomMusicProject, ogWebsite].sort((a, b) => b.year - a.year);
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

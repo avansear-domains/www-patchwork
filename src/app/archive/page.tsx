@@ -7,5 +7,5 @@ export const metadata: Metadata = { title: "archive · avan", description: "the 
 export const revalidate = 3600;
 
 export default async function Archive() {
-  return <ProjectIndex title="archive" projects={(await getAllProjects()).filter((p) => p.unlisted)} />;
+  return <ProjectIndex title="archive" pills={false} projects={(await getAllProjects()).filter((p) => p.unlisted)} />;
 }
