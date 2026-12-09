@@ -1,5 +1,7 @@
 "use client";
 
+import { newTabLinks } from "@/lib/new-tab";
+
 // Editors for the content that isn't a work project: writings, travelogue markers and short links.
 // Same look as the project editor; everything saves through the server actions in /cms/content-actions.
 import Link from "next/link";
@@ -76,7 +78,7 @@ export function WritingEditor({ initial, all }: { initial: Writing | null; all: 
       </div>
       <details className="border-t border-fg/30 pt-4">
         <summary className="cursor-pointer text-sm">preview</summary>
-        <article className="writing pt-6 text-[17px] leading-relaxed" dangerouslySetInnerHTML={{ __html: w.html }} />
+        <article className="writing pt-6 text-[17px] leading-relaxed" dangerouslySetInnerHTML={{ __html: newTabLinks(w.html) }} />
       </details>
       <nav className="flex flex-col gap-2 border-t border-fg/30 pt-4 text-sm">
         <span className="opacity-80">other writings</span>
@@ -183,7 +185,7 @@ export function LinksEditor({ initial, origin }: { initial: ShortLink[]; origin:
           <li key={l.slug} className="flex flex-wrap items-center gap-3 py-3 text-sm">
             <button className="font-mono underline underline-offset-4 cursor-pointer" title="copy" onClick={() => navigator.clipboard.writeText(`${origin}/${l.slug}`)}>/{l.slug}</button>
             <span aria-hidden>→</span>
-            <a href={l.url} target="_blank" rel="noreferrer" className="min-w-0 flex-1 truncate opacity-90">{l.url}</a>
+            <a href={l.url} target="_blank" rel="noopener noreferrer" className="min-w-0 flex-1 truncate opacity-90">{l.url}</a>
             <button className={btn} disabled={pending} onClick={() => confirm(`delete /${l.slug}?`) && run(async () => { await deleteLink(l.slug); setLinks((x) => x.filter((y) => y.slug !== l.slug)); }, "deleted")}>delete</button>
           </li>
         ))}

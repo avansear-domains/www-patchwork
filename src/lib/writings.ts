@@ -25,3 +25,4 @@ export async function writeWritings(posts: Writing[]) {
 
 export const formatDate = (d: string) =>
   new Date(`${d}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).toLowerCase();
+

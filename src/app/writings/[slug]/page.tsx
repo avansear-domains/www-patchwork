@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { newTabLinks } from "@/lib/new-tab";
 import { formatDate, getWritings } from "@/lib/writings";
 import { ButtonLink } from "@/components/button";
 
@@ -38,7 +39,7 @@ export default async function Post({ params }: PageProps<"/writings/[slug]">) {
         {post.summary && <p className="text-lg leading-relaxed opacity-90">{post.summary}</p>}
       </header>
       {/* The post's own HTML, written by the site owner in /cms/w. */}
-      <article className="writing border-t border-fg/30 pt-8 text-[17px] leading-relaxed" dangerouslySetInnerHTML={{ __html: post.html }} />
+      <article className="writing border-t border-fg/30 pt-8 text-[17px] leading-relaxed" dangerouslySetInnerHTML={{ __html: newTabLinks(post.html) }} />
       <nav className="flex flex-wrap gap-3 border-t border-fg/30 pt-8">
         {older && (
           <ButtonLink href={`/writings/${older.slug}`}>
