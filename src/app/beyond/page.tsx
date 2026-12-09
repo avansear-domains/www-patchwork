@@ -13,7 +13,7 @@ export default function BeyondPage() {
     <main className="flex flex-col pt-6 pb-16">
       <header className="page flex flex-col gap-2">
         <h1 className="text-2xl font-semibold tracking-tighter">beyond</h1>
-        <p className="opacity-80">random projects i end up doing</p>
+        <p className="opacity-90">random projects i end up doing</p>
       </header>
       <Beyond cards={cards} className="pt-6" />
     </main>

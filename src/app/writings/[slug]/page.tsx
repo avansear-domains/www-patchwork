@@ -33,9 +33,9 @@ export default async function Post({ params }: PageProps<"/writings/[slug]">) {
   return (
     <main className="page flex flex-col gap-10 pt-6 pb-16">
       <header className="flex flex-col gap-3">
-        <span className="font-mono text-xs opacity-70">writing · {formatDate(post.date)}</span>
+        <span className="font-mono text-xs opacity-80">writing · {formatDate(post.date)}</span>
         <h1 className="text-4xl leading-tight font-semibold tracking-tighter">{post.title}</h1>
-        {post.summary && <p className="text-lg leading-relaxed opacity-80">{post.summary}</p>}
+        {post.summary && <p className="text-lg leading-relaxed opacity-90">{post.summary}</p>}
       </header>
       {/* The post's own HTML, written by the site owner in /cms/w. */}
       <article className="writing border-t border-fg/30 pt-8 text-[17px] leading-relaxed" dangerouslySetInnerHTML={{ __html: post.html }} />

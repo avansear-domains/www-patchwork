@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight } from "@/components/icons";
 import type { ImageItem } from "@/lib/types";
 
 const arrow =
-  "absolute top-1/2 -translate-y-1/2 grid size-10 place-items-center rounded-full bg-bg/70 text-fg opacity-70 transition-opacity hover:opacity-100 cursor-pointer";
+  "absolute top-1/2 -translate-y-1/2 grid size-10 place-items-center border border-fg bg-bg/80 text-fg transition-opacity hover:opacity-75 cursor-pointer";
 
 export function ImageCarousel({ items, title, description }: { items: ImageItem[]; title: string; description?: string }) {
   const [index, setIndex] = useState(0);
@@ -49,7 +49,7 @@ export function ImageCarousel({ items, title, description }: { items: ImageItem[
         )}
       </div>
 
-      {(description ?? current.caption) && <p className="text-sm opacity-80">{description ?? current.caption}</p>}
+      {(description ?? current.caption) && <p className="text-sm opacity-90">{description ?? current.caption}</p>}
 
       {count > 1 && (
         <div className="flex gap-2 overflow-x-auto">

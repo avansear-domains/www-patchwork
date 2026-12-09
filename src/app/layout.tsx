@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Geist } from "next/font/google";
+import Script from "next/script";
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIALS } from "@/lib/site";
@@ -83,14 +84,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <style dangerouslySetInnerHTML={{ __html: themeCss }} />
+        {/* a plain script on purpose: it has to run before the first paint so a saved theme never flashes */}
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
         {process.env.RYBBIT_SITE_ID && (
-          <script
-            src="https://app.rybbit.io/api/script.js"
-            data-site-id={process.env.RYBBIT_SITE_ID}
-            defer
-          />
+          <Script src="https://app.rybbit.io/api/script.js" data-site-id={process.env.RYBBIT_SITE_ID} strategy="afterInteractive" />
         )}
       </head>
       <body className="min-h-full flex flex-col font-sans" suppressHydrationWarning>

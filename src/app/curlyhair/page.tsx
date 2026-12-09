@@ -27,7 +27,7 @@ export default function CurlyHair() {
             </thead>
             <tbody>
               {ROWS.map((r) => (
-                <tr key={r[0]} className="border-b border-fg/20 align-top">
+                <tr key={r[0]} className="border-b border-fg/30 align-top">
                   {r.map((c, i) => (
                     <td key={i} className="whitespace-pre-line p-2">{c}</td>
                   ))}

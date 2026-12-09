@@ -25,6 +25,10 @@ export function buttonClass({ variant = "outline", icon = false, className = "" 
   ].join(" ");
 }
 
+// The one text-field style (inputs, textareas, selects): same height and border as the buttons.
+export const inputClass =
+  "w-full min-h-11 border border-fg bg-bg px-3 py-2 text-sm text-fg placeholder:text-fg/50 outline-none focus-visible:ring-1 focus-visible:ring-fg";
+
 type Style = { variant?: ButtonVariant; icon?: boolean };
 
 export function Button({ variant, icon, className, type = "button", ...rest }: ComponentProps<"button"> & Style) {

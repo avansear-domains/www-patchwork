@@ -31,7 +31,7 @@ export default async function Musix() {
     <main className="flex flex-col pt-6 pb-16">
       <header className="page flex flex-col gap-2">
         <h1 className="text-2xl font-semibold tracking-tighter">musix</h1>
-        <p className="opacity-80">songs i love &lt;3; i add a new one every week.</p>
+        <p className="opacity-90">songs i love &lt;3; i add a new one every week.</p>
       </header>
       <MusixHero now={musix.now} />
       {rows.length > 0 && <IndexList id="archive" heading={`the archive: ${rows.length} songs`} note="newest first" rows={rows} filters={false} className="pt-12" />}

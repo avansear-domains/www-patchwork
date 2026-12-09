@@ -13,7 +13,7 @@ export default async function NewProject() {
     <main className="page flex flex-col gap-6 pt-6 pb-16">
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold tracking-tighter">new project</h1>
-        <p className="opacity-80">it starts in the archive, so nobody sees it on patchwork until you move it there in the editor.</p>
+        <p className="opacity-90">it starts in the archive, so nobody sees it on patchwork until you move it there in the editor.</p>
       </div>
       <NewProjectForm />
     </main>

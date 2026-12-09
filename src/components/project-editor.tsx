@@ -8,11 +8,11 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { resetProject, saveProject, uploadImage } from "@/app/cms/p/actions";
 import { BLOCK_KINDS, PROJECT_TYPES, type Block, type Img, type Project } from "@/lib/project-types";
-import { Button, buttonClass } from "@/components/button";
+import { Button, buttonClass, inputClass } from "@/components/button";
 
-const input = "w-full border border-fg/60 bg-bg px-2 py-1.5";
+const input = inputClass;
 const btn = buttonClass();
-const small = "font-mono text-[11px] opacity-70";
+const small = "font-mono text-[11px] opacity-80";
 
 type Set<T> = (next: T) => void;
 
@@ -221,7 +221,7 @@ function BlockFields({ slug, b, set }: { slug: string; b: Block; set: Set<Block>
             <Opt label="white paper behind them" value={!!b.paper} onChange={(paper) => set({ ...b, paper: paper || undefined })} />
           </div>
           {items.map((it, i) => (
-            <div key={`${it.src}-${i}`} className="flex flex-col gap-2 border-t border-fg/20 pt-3">
+            <div key={`${it.src}-${i}`} className="flex flex-col gap-2 border-t border-fg/30 pt-3">
               <ImageField slug={slug} label={`picture ${i + 1}`} img={it} onChange={(n) => setItems(items.map((x, k) => (k === i ? { ...x, ...n } : x)))} />
               <div className="grid gap-3 md:grid-cols-[1fr_2fr]">
                 <Field label="bold title (optional)" value={it.title ?? ""} onChange={(title) => setItems(items.map((x, k) => (k === i ? { ...x, title: title || undefined } : x)))} />
@@ -426,7 +426,7 @@ export function ProjectEditor({ initial, edited: wasEdited, madeHere = false }: 
               {madeHere ? "delete this project" : "reset to original"}
             </button>
           )}
-          <span className="text-sm opacity-80" role="status">{msg || (dirty ? "unsaved changes" : "")}</span>
+          <span className="text-sm opacity-90" role="status">{msg || (dirty ? "unsaved changes" : "")}</span>
         </div>
       </div>
     </main>

@@ -18,7 +18,7 @@ export default async function Home() {
       <Intro />
       <section className="page flex flex-wrap items-baseline justify-between gap-3 pb-3.5">
         <h2 className="text-sm font-medium">current favorites</h2>
-        <span className="font-mono text-xs opacity-70">swapped whenever i feel like it</span>
+        <span className="font-mono text-xs opacity-80">swapped whenever i feel like it</span>
       </section>
       <WorkGrid works={works} musix={musix} pages={pages} />
       <Beyond />

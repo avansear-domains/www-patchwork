@@ -19,7 +19,7 @@ export function TravelogueView({ rows, token }: { rows: (TravelogueMarkerApiRow 
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-2">
           <h1 className="text-2xl font-semibold tracking-tighter">travelogue</h1>
-          <p className="opacity-80">
+          <p className="opacity-90">
             places i&apos;ve been, and places i want to go. made using{" "}
             <a href="https://arenarium.dev/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
               arenarium maps

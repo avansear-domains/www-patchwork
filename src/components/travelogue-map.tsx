@@ -513,7 +513,7 @@ export function TravelogueMap({ rows, token, hidden = [] }: { rows: TravelogueMa
     })()
   }, [hiddenKey])
 
-  const note = "absolute inset-0 grid place-items-center p-6 text-center text-sm opacity-80"
+  const note = "absolute inset-0 grid place-items-center p-6 text-center text-sm opacity-90"
   if (!TOKEN) return <div className={note} role="status">the map needs NEXT_PUBLIC_ARENARIUM_KEY to load.</div>
   if (errorKind === 'domain')
     return (

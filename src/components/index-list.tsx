@@ -31,7 +31,7 @@ export function IndexList({ id, heading, note, rows, filters = true, className =
     <section id={id} className={`page flex scroll-mt-6 flex-col gap-4 ${className}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2 className="text-sm font-medium">{heading}</h2>
-        {note && <span className="font-mono text-xs opacity-70">{note}</span>}
+        {note && <span className="font-mono text-xs opacity-80">{note}</span>}
       </div>
       {showPills && (
         <FilterPills label={`filter ${id}`} groups={groups} counts={Object.fromEntries(groups.map((g) => [g, rows.filter((r) => r.group === g).length]))} hidden={hidden} setHidden={setHidden} />
@@ -52,13 +52,13 @@ export function IndexList({ id, heading, note, rows, filters = true, className =
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setOpen(isOpen ? null : r.key)}
-                className="grid min-h-12 w-full cursor-pointer grid-cols-[52px_minmax(0,1fr)_auto] items-center gap-4 px-2 text-left hover:bg-fg/5"
+                className="grid min-h-12 w-full cursor-pointer grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-4 text-left hover:bg-fg/5 md:grid-cols-[96px_minmax(0,1fr)_auto]"
               >
-                <span className="font-mono text-xs opacity-70">{r.left}</span>
+                <span className="font-mono text-xs opacity-80">{r.left}</span>
                 <span className="truncate text-[15px]">{r.title}</span>
                 <span className="flex items-center gap-3.5 font-mono text-xs">
                   {r.tags.map((t, i) => (
-                    <span key={i} className={`hidden max-w-48 truncate sm:inline ${i === r.tags.length - 1 && r.tags.length > 1 ? "min-w-19 text-right" : "opacity-70"}`}>
+                    <span key={i} className={`hidden max-w-48 truncate sm:inline ${i === r.tags.length - 1 && r.tags.length > 1 ? "min-w-19 text-right" : "opacity-80"}`}>
                       {t}
                     </span>
                   ))}
@@ -66,7 +66,7 @@ export function IndexList({ id, heading, note, rows, filters = true, className =
                 </span>
               </button>
               {isOpen && (
-                <div className="flex flex-wrap gap-5 px-2 pt-2 pb-6 sm:pl-[76px]">
+                <div className="flex flex-wrap gap-5 pt-2 pb-6 sm:pl-20 md:pl-28">
                   {r.img &&
                     (r.href ? (
                       <Link href={r.href} {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`block ${box} max-w-full`}>

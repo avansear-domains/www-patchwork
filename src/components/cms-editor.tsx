@@ -5,9 +5,9 @@ import Link from "next/link";
 import { useState } from "react";
 import { deleteWork, saveWork } from "@/app/cms/actions";
 import { GRID_COLS, MUSIX_SLOT, SLOT_COUNT, type ImageItem, type Work } from "@/lib/types";
-import { buttonClass } from "@/components/button";
+import { Button, buttonClass, inputClass } from "@/components/button";
 
-const input = "w-full border-2 border-fg bg-bg px-2 py-1";
+const input = inputClass;
 const btn = buttonClass();
 
 function SlotGrid({
@@ -26,7 +26,7 @@ function SlotGrid({
       {Array.from({ length: SLOT_COUNT }, (_, slot) => {
         if (slot === MUSIX_SLOT) {
           return (
-            <div key={slot} className="grid aspect-square place-items-center border-2 border-fg/30 text-xs opacity-60" title="Reserved for the song of the week">
+            <div key={slot} className="grid aspect-square place-items-center border-2 border-fg/30 text-xs opacity-80" title="reserved for the song of the week">
               ♪ song
             </div>
           );
@@ -41,7 +41,7 @@ function SlotGrid({
             aria-label={w ? `Slot ${slot + 1}: ${w.title}` : `Slot ${slot + 1}: empty`}
             className={`relative aspect-square overflow-hidden border-2 ${selected ? "border-fg" : "border-fg/30 border-dashed"}`}
           >
-            {w && <Image src={w.thumbnail} alt="" fill sizes="200px" className={`object-cover ${selected ? "" : "opacity-60"}`} />}
+            {w && <Image src={w.thumbnail} alt="" fill sizes="200px" className={`object-cover ${selected ? "" : "opacity-80"}`} />}
             {selected && <span className="absolute inset-0 grid place-items-center bg-bg/60 text-2xl font-bold">XX</span>}
           </button>
         );
@@ -100,7 +100,7 @@ function FileList({ label, items, onChange, captionsDisabled }: { label: string;
               <span className="absolute left-0 top-0 bg-bg/80 px-1 text-xs">{i + 1}{caption ? " ✎" : ""}</span>
               <button
                 type="button"
-                aria-label="Remove"
+                aria-label="remove"
                 onClick={(e) => { e.stopPropagation(); remove(i); }}
                 className="absolute right-0 top-0 bg-bg/80 px-1 text-xs cursor-pointer"
               >
@@ -111,14 +111,14 @@ function FileList({ label, items, onChange, captionsDisabled }: { label: string;
         })}
       </ul>
       {items.length > 0 && (
-        <span className="text-xs opacity-60">Click an image to select it, then ← → to move, Delete to remove.</span>
+        <span className="text-xs opacity-80">click an image to select it, then ← → to move, delete to remove.</span>
       )}
       {selected !== null && items[selected] && captionsDisabled && (
-        <span className="text-xs opacity-60">Per-image captions are off while the work has a description.</span>
+        <span className="text-xs opacity-80">per-image captions are off while the work has a description.</span>
       )}
       {selected !== null && items[selected] && !captionsDisabled && (
         <label className="flex flex-col gap-1">
-          <span>Caption for image {selected + 1} <span className="opacity-60">(optional)</span></span>
+          <span>caption for image {selected + 1} <span className="opacity-80">(optional)</span></span>
           <textarea
             rows={2}
             value={items[selected].caption ?? ""}
@@ -151,44 +151,44 @@ function WorkForm({ works, work, slot: initialSlot }: { works: Work[]; work?: Wo
       <h2 className="text-xl font-semibold">{work ? `Editing “${work.title}”` : `New work in slot ${slot + 1}`}</h2>
 
       <label className="flex flex-col gap-1">
-        <span>Title</span>
+        <span>title</span>
         <input name="title" required defaultValue={work?.title ?? ""} className={input} />
       </label>
 
       <label className="flex flex-col gap-1">
-        <span>Link <span className="opacity-60">(optional, e.g. /unsplash or https://…)</span></span>
+        <span>link <span className="opacity-80">(optional, like /unsplash or https://…)</span></span>
         <input name="link" type="url" defaultValue={work?.link ?? ""} className={input} />
       </label>
 
       <label className="flex flex-col gap-1">
         <span>
-          Description <span className="opacity-60">(optional. shown for the whole work, replaces per-image captions)</span>
+          Description <span className="opacity-80">(optional. shown for the whole work, replaces per-image captions)</span>
         </span>
         <textarea name="description" rows={3} value={description} onChange={(e) => setDescription(e.target.value)} className={input} />
         {description && hasCaptions && (
-          <span className="text-xs opacity-60">Saving with a description will discard the existing per-image captions.</span>
+          <span className="text-xs opacity-80">saving with a description will discard the existing per-image captions.</span>
         )}
       </label>
 
       <div className="flex flex-col gap-1">
-        <span>Type</span>
+        <span>type</span>
         <div className="flex gap-2">
           {(["images", "audio"] as const).map((t) => (
-            <button key={t} type="button" onClick={() => setType(t)} aria-pressed={type === t} className={`${btn} aria-pressed:bg-fg aria-pressed:text-bg`}>
+            <Button key={t} variant={type === t ? "solid" : "outline"} onClick={() => setType(t)} aria-pressed={type === t}>
               {t === "images" ? "carousel" : "audio"}
-            </button>
+            </Button>
           ))}
         </div>
       </div>
 
       <div className="flex flex-col gap-1">
-        <span>Position</span>
+        <span>position</span>
         <SlotGrid works={works.filter((w) => w.id !== work?.id)} value={slot} onChange={setSlot} size="max-w-xs" />
-        <span className="text-xs opacity-60">Picking an occupied slot swaps the two.</span>
+        <span className="text-xs opacity-80">picking an occupied slot swaps the two.</span>
       </div>
 
       <div className="flex flex-col gap-1">
-        <span>Thumbnail <span className="opacity-60">(optional. defaults to the first image or cover)</span></span>
+        <span>thumbnail <span className="opacity-80">(optional. defaults to the first image or cover)</span></span>
         {thumb && (
           <div className="relative size-20 border-2 border-fg">
             <Image src={thumb} alt="thumbnail" fill sizes="80px" className="object-cover" />
@@ -201,7 +201,7 @@ function WorkForm({ works, work, slot: initialSlot }: { works: Work[]; work?: Wo
 
       {type === "images" ? (
         <div className="flex flex-col gap-1">
-          <span>Images <span className="opacity-60">(in order)</span></span>
+          <span>images <span className="opacity-80">(in order)</span></span>
           {images.map(({ src, caption }) => (
             <span key={src}>
               <input type="hidden" name="existingImages" value={src} />
@@ -214,7 +214,7 @@ function WorkForm({ works, work, slot: initialSlot }: { works: Work[]; work?: Wo
       ) : (
         <>
           <div className="flex flex-col gap-1">
-            <span>Audio</span>
+            <span>audio</span>
             {audio && (
               <div className="flex items-center gap-2">
                 <audio controls src={audio} className="h-8" />
@@ -225,7 +225,7 @@ function WorkForm({ works, work, slot: initialSlot }: { works: Work[]; work?: Wo
             <input type="file" name="newAudio" accept="audio/*" />
           </div>
           <div className="flex flex-col gap-1">
-            <span>Cover <span className="opacity-60">(optional)</span></span>
+            <span>cover <span className="opacity-80">(optional)</span></span>
             {cover && (
               <div className="relative size-20 border-2 border-fg">
                 <Image src={cover} alt="cover" fill sizes="80px" className="object-cover" />
@@ -239,10 +239,10 @@ function WorkForm({ works, work, slot: initialSlot }: { works: Work[]; work?: Wo
       )}
 
       <div className="flex gap-2">
-        <button type="submit" className={buttonClass({ variant: "solid" })}>Save</button>
+        <button type="submit" className={buttonClass({ variant: "solid" })}>save</button>
         {work && (
-          <button type="submit" formAction={deleteWork} className={btn} onClick={(e) => { if (!confirm(`Delete “${work.title}” and its files?`)) e.preventDefault(); }}>
-            Delete
+          <button type="submit" formAction={deleteWork} className={btn} onClick={(e) => { if (!confirm(`delete “${work.title}” and its files?`)) e.preventDefault(); }}>
+            delete
           </button>
         )}
       </div>
@@ -268,7 +268,7 @@ export function CmsEditor({ works, logout }: { works: Work[]; logout: () => Prom
       </header>
 
       <section className="flex flex-col gap-2">
-        <span>Click a slot to edit it, or an empty one to add a work there.</span>
+        <span>click a slot to edit it, or an empty one to add a work there.</span>
         <SlotGrid works={works} value={slot} onChange={setSlot} size="max-w-2xl" />
       </section>
 

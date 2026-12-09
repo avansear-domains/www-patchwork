@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Block, Img, Project } from "@/lib/project-types";
 import { ButtonLink } from "@/components/button";
 
-const mono = "font-mono text-xs opacity-70";
+const mono = "font-mono text-xs opacity-80";
 const body = "text-base leading-relaxed opacity-90";
 
 function Picture({ img, paper, maxH, className = "" }: { img: Img; paper?: boolean; maxH?: number; className?: string }) {
@@ -59,7 +59,7 @@ function BlockView({ b }: { b: Block }) {
       return (
         <figure className="flex flex-col gap-3">
           <Picture img={b.img} paper={b.paper} maxH={b.maxH} />
-          {b.caption && <figcaption className="text-sm opacity-70">{b.caption}</figcaption>}
+          {b.caption && <figcaption className="text-sm opacity-80">{b.caption}</figcaption>}
         </figure>
       );
     case "gallery":
@@ -91,14 +91,14 @@ function BlockView({ b }: { b: Block }) {
               className="absolute inset-0 h-full w-full"
             />
           </div>
-          {b.caption && <figcaption className="text-sm opacity-70">{b.caption}</figcaption>}
+          {b.caption && <figcaption className="text-sm opacity-80">{b.caption}</figcaption>}
         </figure>
       );
     case "quote":
       return (
         <blockquote className="border-l-2 border-fg py-1 pl-5 text-lg leading-relaxed opacity-90">
           {b.text}
-          {b.by && <span className="mt-2 block text-sm opacity-70">{b.by}</span>}
+          {b.by && <span className="mt-2 block text-sm opacity-80">{b.by}</span>}
         </blockquote>
       );
     case "list":
@@ -144,7 +144,7 @@ export function ProjectPage({ p }: { p: Project }) {
           <dl className="grid grid-cols-2 gap-5 border-t border-fg/30 pt-5 text-sm md:grid-cols-4">
             {p.meta.map(([k, v]) => (
               <div key={k} className="flex flex-col gap-1">
-                <dt className="font-mono text-[11px] opacity-70">{k}</dt>
+                <dt className="font-mono text-[11px] opacity-80">{k}</dt>
                 <dd className="opacity-90">{v}</dd>
               </div>
             ))}
@@ -177,7 +177,7 @@ export function ProjectPage({ p }: { p: Project }) {
         </div>
       </section>
 
-      {p.thanks && <footer className="text-[13px] opacity-70">{p.thanks}</footer>}
+      {p.thanks && <footer className="text-[13px] opacity-80">{p.thanks}</footer>}
     </main>
   );
 }

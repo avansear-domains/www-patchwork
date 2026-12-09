@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { cmsEnabled, isAuthed } from "@/lib/auth";
 import { login } from "./actions";
-import { Button } from "@/components/button";
+import { Button, inputClass } from "@/components/button";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +23,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/cms/login"
           placeholder="key"
           required
           autoFocus
-          className="w-full border-2 border-fg bg-bg px-2 py-1"
+          className={inputClass}
         />
         {error && <span className="text-sm">wrong key</span>}
         <Button type="submit" variant="solid">

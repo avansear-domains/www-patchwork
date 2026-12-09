@@ -11,7 +11,7 @@ import { Link as LinkIcon, X } from "@/components/icons";
 import { MUSIX_SLOT, SLOT_COUNT, type Work } from "@/lib/types";
 
 const chrome =
-  "grid size-9 place-items-center rounded-full bg-bg/70 text-fg opacity-70 transition-opacity hover:opacity-100 cursor-pointer";
+  "grid size-9 place-items-center border border-fg bg-bg/80 text-fg transition-opacity hover:opacity-75 cursor-pointer";
 
 const MUSIX_ID = "__musix";
 

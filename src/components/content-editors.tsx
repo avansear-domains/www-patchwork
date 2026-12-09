@@ -9,9 +9,9 @@ import { deleteLink, deleteWriting, saveLink, saveMarkers, saveWriting } from "@
 import type { ShortLink } from "@/lib/redirects";
 import type { Marker } from "@/lib/travelogue";
 import type { Writing } from "@/lib/writings";
-import { buttonClass } from "@/components/button";
+import { buttonClass, inputClass } from "@/components/button";
 
-const input = "w-full border-2 border-fg bg-bg px-2 py-1";
+const input = inputClass;
 const btn = buttonClass();
 const primary = buttonClass({ variant: "solid" });
 
@@ -79,7 +79,7 @@ export function WritingEditor({ initial, all }: { initial: Writing | null; all: 
         <article className="writing pt-6 text-[17px] leading-relaxed" dangerouslySetInnerHTML={{ __html: w.html }} />
       </details>
       <nav className="flex flex-col gap-2 border-t border-fg/30 pt-4 text-sm">
-        <span className="opacity-70">other writings</span>
+        <span className="opacity-80">other writings</span>
         <div className="flex flex-wrap gap-2">
           <Link href="/cms/w/new" className={btn}>+ new</Link>
           {all.map((p) => <Link key={p.slug} href={`/cms/w/${p.slug}`} className={btn}>{p.title}</Link>)}
@@ -111,7 +111,7 @@ export function MarkerEditor({ initial }: { initial: Marker[] }) {
 
   return (
     <Shell title="edit travelogue" back={{ href: "/travelogue", label: "back to the map" }}>
-      <p className="text-sm opacity-80">
+      <p className="text-sm opacity-90">
         {visited} visited, {rows.length - visited} wishes. paste &quot;lat, lng&quot; from google maps into the latitude box and it fills both. higher rank shows first when markers overlap.
       </p>
       <div className="flex flex-wrap items-center gap-3">
@@ -159,7 +159,7 @@ export function LinksEditor({ initial, origin }: { initial: ShortLink[]; origin:
 
   return (
     <Shell title="short links" back={{ href: "/cms", label: "all admin pages" }}>
-      <p className="text-sm opacity-80">{host}/&lt;slug&gt; sends people to the url. adding a slug that exists replaces its url.</p>
+      <p className="text-sm opacity-90">{host}/&lt;slug&gt; sends people to the url. adding a slug that exists replaces its url.</p>
       <form
         className="grid gap-2 sm:grid-cols-[12rem_1fr_auto]"
         onSubmit={(e) => {
@@ -177,13 +177,13 @@ export function LinksEditor({ initial, origin }: { initial: ShortLink[]; origin:
         <button className={primary} disabled={pending}>add</button>
       </form>
       {msg && <span className="text-sm" role="status">{msg}</span>}
-      <ul className="flex flex-col divide-y divide-fg/20 border-y border-fg/20">
-        {links.length === 0 && <li className="py-3 text-sm opacity-70">no short links yet</li>}
+      <ul className="flex flex-col divide-y divide-fg/30 border-y border-fg/30">
+        {links.length === 0 && <li className="py-3 text-sm opacity-80">no short links yet</li>}
         {links.map((l) => (
           <li key={l.slug} className="flex flex-wrap items-center gap-3 py-3 text-sm">
             <button className="font-mono underline underline-offset-4 cursor-pointer" title="copy" onClick={() => navigator.clipboard.writeText(`${origin}/${l.slug}`)}>/{l.slug}</button>
             <span aria-hidden>→</span>
-            <a href={l.url} target="_blank" rel="noreferrer" className="min-w-0 flex-1 truncate opacity-80">{l.url}</a>
+            <a href={l.url} target="_blank" rel="noreferrer" className="min-w-0 flex-1 truncate opacity-90">{l.url}</a>
             <button className={btn} disabled={pending} onClick={() => confirm(`delete /${l.slug}?`) && run(async () => { await deleteLink(l.slug); setLinks((x) => x.filter((y) => y.slug !== l.slug)); }, "deleted")}>delete</button>
           </li>
         ))}

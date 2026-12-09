@@ -94,7 +94,7 @@ export function MusixTile({ now, player, open, onOpen }: { now: NowPlaying | nul
             type="button"
             aria-label={player.playing ? "Pause" : "Play"}
             onClick={(e) => { e.stopPropagation(); player.toggle(); }}
-            className="grid size-14 place-items-center rounded-full bg-white/15 backdrop-blur-sm cursor-pointer hover:bg-white/25"
+            className="grid size-14 place-items-center border border-white/60 bg-white/15 backdrop-blur-sm cursor-pointer hover:bg-white/25"
           >
             {player.playing ? <Pause className="size-7" /> : <Play className="size-7 ml-0.5" />}
           </button>
@@ -111,7 +111,7 @@ const maybeLink = (text: string, href: string | null) =>
 
 /** Expanded view under the grid: this week's song, then the archive. */
 export function MusixPanel({ now, songs, player }: { now: NowPlaying | null; songs: Song[]; player: Player }) {
-  if (!now) return <div className="grid h-[40vh] place-items-center text-sm opacity-60">nothing playing right now</div>;
+  if (!now) return <div className="grid h-[40vh] place-items-center text-sm opacity-80">nothing playing right now</div>;
   const rest = songs.filter((s) => s.week !== now.week);
 
   return (
@@ -124,7 +124,7 @@ export function MusixPanel({ now, songs, player }: { now: NowPlaying | null; son
           onClick={player.toggle}
           disabled={!player.canPlay}
           aria-label={player.playing ? "Pause" : "Play"}
-          className="group relative size-40 shrink-0 overflow-hidden border-2 border-fg cursor-pointer disabled:cursor-default"
+          className="group relative size-40 shrink-0 cursor-pointer overflow-hidden rounded-sm border border-fg/25 disabled:cursor-default"
         >
           {now.albumArt ? <Image src={now.albumArt} alt="" fill sizes="160px" className="object-cover" /> : <span className="grid size-full place-items-center text-4xl">♪</span>}
           {player.canPlay && (
@@ -134,21 +134,21 @@ export function MusixPanel({ now, songs, player }: { now: NowPlaying | null; son
           )}
         </button>
         <div className="flex flex-col gap-1">
-          <span className="text-xs uppercase tracking-wide opacity-60">{now.week}</span>
+          <span className="font-mono text-xs opacity-80">{now.week}</span>
           <span className="text-2xl font-semibold tracking-tighter">{maybeLink(lower(now.songName), now.trackUrl)}</span>
-          <span className="text-base opacity-80">{maybeLink(lower(now.artist), now.artistUrl)}</span>
-          {now.albumName && <span className="text-sm italic opacity-60">{maybeLink(lower(now.albumName), now.albumUrl)}</span>}
-          {player.canPlay && <span className="mt-2 text-xs opacity-60">{player.playing ? "playing" : "click the cover to play"}</span>}
+          <span className="text-base opacity-90">{maybeLink(lower(now.artist), now.artistUrl)}</span>
+          {now.albumName && <span className="text-sm opacity-80">{maybeLink(lower(now.albumName), now.albumUrl)}</span>}
+          {player.canPlay && <span className="mt-2 font-mono text-xs opacity-80">{player.playing ? "playing" : "click the cover to play"}</span>}
         </div>
       </div>
 
       {rest.length > 0 && (
-        <ol className="max-h-[40vh] overflow-y-auto border-t-2 border-fg">
+        <ol className="max-h-[40vh] overflow-y-auto border-t border-fg/30">
           {rest.map((s) => (
-            <li key={s.week} className="flex items-baseline gap-4 border-b border-fg/20 py-2 text-sm">
-              <span className="w-16 shrink-0 text-xs uppercase tracking-wide opacity-60">{s.week}</span>
+            <li key={s.week} className="flex items-baseline gap-4 border-b border-fg/30 py-2 text-sm">
+              <span className="w-16 shrink-0 font-mono text-xs opacity-80">{s.week}</span>
               <span className="truncate">{maybeLink(lower(s.songName), s.trackUrl)}</span>
-              <span className="ml-auto shrink-0 truncate opacity-60">{lower(s.artist)}</span>
+              <span className="ml-auto shrink-0 truncate opacity-80">{lower(s.artist)}</span>
             </li>
           ))}
         </ol>
@@ -160,7 +160,7 @@ export function MusixPanel({ now, songs, player }: { now: NowPlaying | null; son
 /** The top of /musix: this week's song, playable. */
 export function MusixHero({ now }: { now: NowPlaying | null }) {
   const player = useMusixPlayer(now?.youtubeId ?? null);
-  if (!now) return <p className="page pt-8 text-sm opacity-70">nothing playing right now</p>;
+  if (!now) return <p className="page pt-8 text-sm opacity-80">nothing playing right now</p>;
   return (
     <section className="page flex flex-col gap-6 pt-8 sm:flex-row sm:items-end">
       {player.element}
@@ -179,11 +179,11 @@ export function MusixHero({ now }: { now: NowPlaying | null }) {
         )}
       </button>
       <div className="flex flex-col gap-1.5">
-        <span className="font-mono text-xs opacity-70">this week · {now.week.toLowerCase()}</span>
+        <span className="font-mono text-xs opacity-80">this week · {now.week.toLowerCase()}</span>
         <span className="text-4xl leading-tight font-semibold tracking-tighter">{maybeLink(lower(now.songName), now.trackUrl)}</span>
         <span className="text-lg opacity-90">{maybeLink(lower(now.artist), now.artistUrl)}</span>
-        {now.albumName && <span className="text-sm opacity-70">{maybeLink(lower(now.albumName), now.albumUrl)}</span>}
-        {player.canPlay && <span className="mt-2 font-mono text-xs opacity-70">{player.playing ? "playing" : "tap the cover to play"}</span>}
+        {now.albumName && <span className="text-sm opacity-80">{maybeLink(lower(now.albumName), now.albumUrl)}</span>}
+        {player.canPlay && <span className="mt-2 font-mono text-xs opacity-80">{player.playing ? "playing" : "tap the cover to play"}</span>}
       </div>
     </section>
   );

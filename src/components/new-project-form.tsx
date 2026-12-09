@@ -2,9 +2,9 @@
 
 import { useState, useTransition } from "react";
 import { createProject } from "@/app/cms/p/actions";
-import { Button } from "@/components/button";
+import { Button, inputClass } from "@/components/button";
 
-const input = "w-full border border-fg/60 bg-bg px-2 py-1.5";
+const input = inputClass;
 const toSlug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
 export function NewProjectForm() {
@@ -31,11 +31,11 @@ export function NewProjectForm() {
       }
     >
       <label className="flex flex-col gap-1">
-        <span className="font-mono text-xs opacity-70">title</span>
+        <span className="font-mono text-xs opacity-80">title</span>
         <input name="title" required className={input} value={title} onChange={(e) => { setTitle(e.target.value); if (!touched) setSlug(toSlug(e.target.value)); }} />
       </label>
       <label className="flex flex-col gap-1">
-        <span className="font-mono text-xs opacity-70">link: avansear.com/{slug || "…"}</span>
+        <span className="font-mono text-xs opacity-80">link: avansear.com/{slug || "…"}</span>
         <input name="slug" required className={input} value={slug} onChange={(e) => { setTouched(true); setSlug(toSlug(e.target.value)); }} />
       </label>
       <div className="flex items-center gap-4">

@@ -16,7 +16,7 @@ export function ProjectIndex({ title, projects, pills = true, action }: { title:
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-2">
           <h1 className="text-2xl font-semibold tracking-tighter">{title}</h1>
-          <span className="font-mono text-xs opacity-70">{projects.length} {projects.length === 1 ? "thing" : "things"}, newest first</span>
+          <span className="font-mono text-xs opacity-80">{projects.length} {projects.length === 1 ? "thing" : "things"}, newest first</span>
         </div>
         {action}
       </div>
@@ -40,15 +40,15 @@ export function WorkList({ rows, pills = true }: { rows: WorkRow[]; pills?: bool
               <Image src={p.cover.src} width={p.cover.w} height={p.cover.h} alt="" className="aspect-square w-full rounded-sm border border-fg/25 object-cover" sizes="96px" />
               <span className="flex flex-col gap-1">
                 <span className="font-medium">{p.title}</span>
-                <span className="text-sm leading-snug opacity-80">{p.line}</span>
-                <span className="pt-1 font-mono text-xs opacity-70">
+                <span className="text-sm leading-snug opacity-90">{p.line}</span>
+                <span className="pt-1 font-mono text-xs opacity-80">
                   {p.year} · {p.type} · {p.depth}
                 </span>
               </span>
             </Link>
           </li>
         ))}
-        {shown.length === 0 && <li className="py-6 text-sm opacity-70">nothing here with everything off. turn a type back on.</li>}
+        {shown.length === 0 && <li className="py-6 text-sm opacity-80">nothing here with everything off. turn a type back on.</li>}
       </ul>
     </>
   );

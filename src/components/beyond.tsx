@@ -23,9 +23,9 @@ export function Beyond({ cards = HOME_CARDS, className = "pt-2" }: { cards?: Car
           >
             <span className="text-[15px] font-medium">
               {l.title}
-              {external && <span className="opacity-60"> ↗</span>}
+              {external && <span className="opacity-80"> ↗</span>}
             </span>
-            <span className="text-[13px] opacity-70">{l.note}</span>
+            <span className="text-[13px] opacity-80">{l.note}</span>
           </a>
         );
       })}

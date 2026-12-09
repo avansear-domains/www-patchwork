@@ -9,7 +9,7 @@ export function AudioPlayer({ src, cover, title, description }: { src: string; c
         </div>
       )}
       <span className="font-medium">{title}</span>
-      {description && <p className="max-w-md text-center text-sm opacity-80">{description}</p>}
+      {description && <p className="max-w-md text-center text-sm opacity-90">{description}</p>}
       <audio controls preload="metadata" src={src} className="w-full max-w-md" />
     </div>
   );
