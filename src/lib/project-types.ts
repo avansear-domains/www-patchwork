@@ -8,7 +8,7 @@ export type Block =
   | { kind: "text"; label?: string; heading?: string; body: string[] }
   | { kind: "image"; img: Img; caption?: string; paper?: boolean; maxH?: number }
   // Text beside a picture; stacks on phones.
-  | { kind: "split"; label?: string; heading?: string; body: string[]; img: Img; paper?: boolean; maxH?: number; imgW?: number; imgLeft?: boolean } // picture on the right unless imgLeft
+  | { kind: "split"; label?: string; heading?: string; body: string[]; img: Img; paper?: boolean; maxH?: number; imgW?: number; imgLeft?: boolean; more?: Img[] } // picture on the right unless imgLeft; more = extra pictures stacked under it
   | { kind: "gallery"; cols?: 2 | 3 | 4; items: (Img & { caption?: string; title?: string })[]; paper?: boolean }
   | { kind: "quote"; text: string; by?: string }
   | { kind: "list"; heading?: string; items: string[] }
