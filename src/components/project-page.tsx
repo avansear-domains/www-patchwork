@@ -5,10 +5,11 @@ import { ButtonLink } from "@/components/button";
 const mono = "font-mono text-xs opacity-80";
 const body = "text-base leading-relaxed opacity-90";
 
-function Picture({ img, paper, maxH, className = "" }: { img: Img; paper?: boolean; maxH?: number; className?: string }) {
+// square: cropped to a square tile, so pictures of different shapes line up in a grid.
+function Picture({ img, paper, maxH, square, className = "" }: { img: Img; paper?: boolean; maxH?: number; square?: boolean; className?: string }) {
   return (
-    <div className={`overflow-hidden rounded-sm border border-fg/25 ${paper ? "bg-white" : ""} ${className}`} style={maxH ? { maxHeight: maxH } : undefined}>
-      <Image src={img.src} width={img.w} height={img.h} alt={img.alt} className="block h-auto w-full" sizes="(max-width: 1152px) 100vw, 1152px" />
+    <div className={`overflow-hidden rounded-sm border border-fg/25 ${square ? "aspect-square" : ""} ${paper ? "bg-white" : ""} ${className}`} style={maxH && !square ? { maxHeight: maxH } : undefined}>
+      <Image src={img.src} width={img.w} height={img.h} alt={img.alt} className={`block w-full ${square ? "h-full object-cover" : "h-auto"}`} sizes="(max-width: 1152px) 100vw, 1152px" />
     </div>
   );
 }
@@ -52,7 +53,7 @@ function BlockView({ b }: { b: Block }) {
           </div>
           <div className={`grid w-full shrink-0 gap-3 ${b.more?.length ? "grid-cols-2" : ""}`} style={{ maxWidth: b.imgW ?? 300 }}>
             {[b.img, ...(b.more ?? [])].map((im, i) => (
-              <Picture key={`${im.src}-${i}`} img={im} paper={b.paper} maxH={b.maxH} />
+              <Picture key={`${im.src}-${i}`} img={im} paper={b.paper} maxH={b.maxH} square={!!b.more?.length} />
             ))}
           </div>
         </div>
