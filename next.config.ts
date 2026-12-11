@@ -27,6 +27,9 @@ const nextConfig: NextConfig = {
       { source: "/:hub(admin|edit)", destination: "/cms", permanent: false },
       { source: "/writings/:x(admin|edit|add)", destination: "/cms/w", permanent: false },
       { source: "/patchwork/:x(admin|edit|add)", destination: "/cms/p", permanent: false },
+      // <page>/edit opens its editor: a writing's at /cms/w, anything else (a project) at /cms/p
+      { source: "/writings/:slug/edit", destination: "/cms/w/:slug", permanent: false },
+      { source: "/:slug([a-z0-9][a-z0-9_-]*)/edit", destination: "/cms/p/:slug", permanent: false },
       { source: "/resume", destination: "/resume.pdf", permanent: false },
       { source: "/resume/pdf", destination: "/resume.pdf", permanent: true },
       // the font downloads on /my-fonts moved to R2
