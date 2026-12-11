@@ -41,6 +41,9 @@ const nextConfig: NextConfig = {
     serverActions: { bodySizeLimit: "500mb" },
   },
   images: {
+    // Vercel's free image resizing allowance ran out (Dec 2026: new sizes failed with 402), so images load
+    // straight from R2 and Spotify as they are. Uploads are already compressed; pictures load lazily.
+    unoptimized: true,
     remotePatterns: [
       ...(r2Host ? [{ protocol: "https" as const, hostname: r2Host }] : []),
       { protocol: "https", hostname: "i.scdn.co" }, // Spotify album art
