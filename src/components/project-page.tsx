@@ -50,7 +50,7 @@ function BlockView({ b }: { b: Block }) {
             <Heading label={b.label} heading={b.heading} />
             <Paras body={b.body} />
           </div>
-          <div className="flex w-full shrink-0 flex-col gap-3" style={{ maxWidth: b.imgW ?? 300 }}>
+          <div className={`grid w-full shrink-0 gap-3 ${b.more?.length ? "grid-cols-2" : ""}`} style={{ maxWidth: b.imgW ?? 300 }}>
             {[b.img, ...(b.more ?? [])].map((im, i) => (
               <Picture key={`${im.src}-${i}`} img={im} paper={b.paper} maxH={b.maxH} />
             ))}
