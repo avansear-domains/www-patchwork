@@ -34,6 +34,7 @@ export type Project = {
   links?: { label: string; href: string }[];
   thanks?: string;
   locked?: { label: string; href: string }; // a password-locked extra (see /vault)
+  hideCover?: boolean; // cover stays the thumbnail and link preview, but isn't shown at the top of the page
   unlisted?: boolean; // reachable by its link only: left out of /work and the sitemap, and not indexed
 };
 

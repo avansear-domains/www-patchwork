@@ -373,6 +373,18 @@ export function ProjectEditor({ initial, edited: wasEdited, madeHere = false }: 
         </div>
         <Field label="the one sentence (shows in the index and under the title)" area rows={2} value={p.line} onChange={(line) => up({ line })} />
         <ImageField slug={p.slug} label="cover picture" img={p.cover} onChange={(cover) => up({ cover })} />
+        <div className="flex flex-col gap-1">
+          <span className={small}>cover on the page</span>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="cover on the page">
+            <Button variant={p.hideCover ? "outline" : "solid"} aria-pressed={!p.hideCover} onClick={() => up({ hideCover: undefined })}>
+              show it
+            </Button>
+            <Button variant={p.hideCover ? "solid" : "outline"} aria-pressed={!!p.hideCover} onClick={() => up({ hideCover: true })}>
+              hide it
+            </Button>
+          </div>
+          <span className={small}>hidden: the page starts at your blocks. the cover is still the picture in the lists and in link previews.</span>
+        </div>
         <Pairs label="details row (like class, team, tools)" a="label" b="value" value={p.meta} onChange={(meta) => up({ meta })} />
       </section>
 

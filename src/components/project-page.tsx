@@ -150,7 +150,7 @@ export function ProjectPage({ p }: { p: Project }) {
             ))}
           </dl>
         )}
-        <Picture img={p.cover} />
+        {!p.hideCover && <Picture img={p.cover} />}
       </header>
 
       {p.blocks.map((b, i) => (
