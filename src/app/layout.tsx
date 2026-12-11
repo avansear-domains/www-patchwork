@@ -94,11 +94,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         )}
       </head>
       <body className="min-h-full flex flex-col font-sans" suppressHydrationWarning>
-        <SiteChrome>
+        <SiteChrome part="navbar">
           <Navbar />
         </SiteChrome>
         <div className="flex flex-1 flex-col">{children}</div>
-        <SiteChrome>
+        <SiteChrome part="footer">
           <Footer />
         </SiteChrome>
         {process.env.VERCEL === "1" && (
