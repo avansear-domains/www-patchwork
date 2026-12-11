@@ -182,6 +182,17 @@ function BlockFields({ slug, b, set }: { slug: string; b: Block; set: Set<Block>
           </div>
           <Paras value={b.body} onChange={(body) => set({ ...b, body })} />
           <ImageField slug={slug} img={b.img} onChange={(img) => set({ ...b, img })} />
+          <div className="flex flex-col gap-1">
+            <span className={small}>picture side (on phones it always sits under the text)</span>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="picture side">
+              <Button variant={b.imgLeft ? "solid" : "outline"} aria-pressed={!!b.imgLeft} onClick={() => set({ ...b, imgLeft: true })}>
+                left
+              </Button>
+              <Button variant={b.imgLeft ? "outline" : "solid"} aria-pressed={!b.imgLeft} onClick={() => set({ ...b, imgLeft: undefined })}>
+                right
+              </Button>
+            </div>
+          </div>
           <div className="flex flex-wrap items-end gap-4">
             <Field label="picture width (px)" value={String(b.imgW ?? 300)} onChange={(v) => set({ ...b, imgW: Number(v) || undefined })} />
             <Opt label="white paper behind it" value={!!b.paper} onChange={(paper) => set({ ...b, paper: paper || undefined })} />

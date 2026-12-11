@@ -45,7 +45,7 @@ function BlockView({ b }: { b: Block }) {
       );
     case "split":
       return (
-        <div className="flex flex-col gap-10 md:flex-row md:items-start">
+        <div className={`flex flex-col gap-10 md:items-start ${b.imgLeft ? "md:flex-row-reverse" : "md:flex-row"}`}>
           <div className="flex flex-1 flex-col gap-2.5">
             <Heading label={b.label} heading={b.heading} />
             <Paras body={b.body} />
