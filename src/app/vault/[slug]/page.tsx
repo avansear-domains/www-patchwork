@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { vaultOpen } from "@/lib/vault";
 import { getLocked } from "@/lib/vault-store";
-import { getProject } from "@/lib/projects";
+import { getProjectBySlug } from "@/lib/project-store";
 import { unlock } from "../actions";
 import { Button, ButtonLink, inputClass } from "@/components/button";
 
@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "locked · avan", robots: { index: fa
 
 export default async function Vault({ params, searchParams }: PageProps<"/vault/[slug]">) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = await getProjectBySlug(slug);
   if (!project?.locked || !process.env.AVAN_KEY) notFound();
   const { error } = await searchParams;
 

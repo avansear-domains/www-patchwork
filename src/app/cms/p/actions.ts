@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireAuth } from "@/lib/auth";
-import { getOriginal, getProjectBySlug, writeEdit } from "@/lib/project-store";
+import { getProjectBySlug, writeProject } from "@/lib/project-store";
 import { BLOCK_KINDS, PROJECT_TYPES, type Project } from "@/lib/project-types";
 import { upload } from "@/lib/r2";
 import { findLink } from "@/lib/redirects";
@@ -32,16 +32,14 @@ export async function saveProject(slug: string, p: Project) {
   await requireAuth();
   if (!(await getProjectBySlug(slug))) throw new Error("no such project");
   check(p, slug);
-  await writeEdit(slug, p);
+  await writeProject(slug, p);
   refresh(slug);
 }
 
-// For a project in code, this throws away the edits. A project made in /cms/p/new has no original, so it's deleted.
-export async function resetProject(slug: string) {
+export async function deleteProject(slug: string) {
   await requireAuth();
-  await writeEdit(slug, null);
+  await writeProject(slug, null);
   refresh(slug);
-  return (await getOriginal(slug)) ?? null;
 }
 
 // "+" on /patchwork: a blank project, in the archive until it's ready.
@@ -54,7 +52,7 @@ export async function createProject(form: FormData) {
   if (slug === "new" || RESERVED.has(slug) || (await getProjectBySlug(slug))) throw new Error(`/${slug} is already a page on the site`);
   if (await findLink(slug)) throw new Error(`/${slug} is already a short link`);
   const year = new Date().getFullYear();
-  await writeEdit(slug, {
+  await writeProject(slug, {
     slug, title, year, type: "design", depth: "shelf", unlisted: true, line: "",
     cover: { src: "/logo.png", w: 2400, h: 1257, alt: "" },
     meta: [["year", String(year)]], blocks: [],

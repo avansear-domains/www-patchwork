@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { resetProject, saveProject, uploadImage } from "@/app/cms/p/actions";
+import { deleteProject, saveProject, uploadImage } from "@/app/cms/p/actions";
 import { BLOCK_KINDS, PROJECT_TYPES, type Block, type Img, type Project } from "@/lib/project-types";
 import { Button, buttonClass, inputClass } from "@/components/button";
 
@@ -284,11 +284,9 @@ function BlockFields({ slug, b, set }: { slug: string; b: Block; set: Set<Block>
   }
 }
 
-export function ProjectEditor({ initial, edited: wasEdited, madeHere = false }: { initial: Project; edited: boolean; madeHere?: boolean }) {
+export function ProjectEditor({ initial }: { initial: Project }) {
   const router = useRouter();
   const [p, setP] = useState(initial);
-  const [rev, setRev] = useState(0); // bumps to remount fields after a reset
-  const [edited, setEdited] = useState(wasEdited);
   const [dirty, setDirty] = useState(false);
   const [msg, setMsg] = useState("");
   const [pending, start] = useTransition();
@@ -315,37 +313,24 @@ export function ProjectEditor({ initial, edited: wasEdited, madeHere = false }: 
       try {
         await saveProject(p.slug, p);
         setDirty(false);
-        setEdited(true);
         setMsg("saved. the page is updated.");
       } catch (e) {
         setMsg(`couldn't save: ${(e as Error).message}`);
       }
     });
-  const reset = () => {
-    if (madeHere) {
-      if (!confirm(`delete /${p.slug} for good? this can't be undone.`)) return;
-      start(async () => {
-        await resetProject(p.slug);
-        router.push("/patchwork");
-      });
-      return;
-    }
-    if (!confirm("throw away all edits to this page and go back to the original?")) return;
+  const remove = () => {
+    if (!confirm(`delete /${p.slug} for good? this can't be undone.`)) return;
     start(async () => {
-      const orig = await resetProject(p.slug);
-      if (orig) setP(orig);
-      setRev((r) => r + 1);
-      setDirty(false);
-      setEdited(false);
-      setMsg("back to the original.");
+      await deleteProject(p.slug);
+      router.push("/patchwork");
     });
   };
 
   return (
-    <main key={rev} className="page flex flex-col gap-8 pt-6 pb-32">
+    <main className="page flex flex-col gap-8 pt-6 pb-32">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <span className={small}>editing /{p.slug}{edited ? " · has saved edits" : ""}</span>
+          <span className={small}>editing /{p.slug}</span>
           <h1 className="text-3xl font-semibold tracking-tighter">{p.title || "untitled"}</h1>
         </div>
         <Link href={`/${p.slug}`} className="text-sm underline underline-offset-4">← back to the page</Link>
@@ -444,11 +429,9 @@ export function ProjectEditor({ initial, edited: wasEdited, madeHere = false }: 
           <button type="button" onClick={save} disabled={pending || !dirty} className={buttonClass({ variant: "solid" })}>
             {pending ? "saving…" : "save"}
           </button>
-          {edited && (
-            <button type="button" onClick={reset} disabled={pending} className={btn}>
-              {madeHere ? "delete this project" : "reset to original"}
-            </button>
-          )}
+          <button type="button" onClick={remove} disabled={pending} className={btn}>
+            delete this project
+          </button>
           <span className="text-sm opacity-90" role="status">{msg || (dirty ? "unsaved changes" : "")}</span>
         </div>
       </div>

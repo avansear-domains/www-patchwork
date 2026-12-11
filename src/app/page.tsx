@@ -11,7 +11,8 @@ export const revalidate = 3600;
 
 export default async function Home() {
   const [works, musix] = await Promise.all([getWorks(), getMusix()]);
-  const pages = Object.fromEntries(await Promise.all(works.map(async (w) => [w.id, await workHref(w)] as const)));
+  const links = await Promise.all(works.map(async (w) => [w.id, await workHref(w)] as const));
+  const pages = Object.fromEntries(links.filter((l): l is [string, string] => !!l[1]));
 
   return (
     <>
