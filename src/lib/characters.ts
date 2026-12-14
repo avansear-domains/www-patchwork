@@ -3,7 +3,7 @@
 import { FACE_ART, HEAD_ART, ITEM_ART } from "@/lib/character-art";
 
 /** The names in the picker. Add or remove friends here; each shows exactly as spelled, capitals and all. */
-export const FRIENDS = ["Cloud____________", "Parnika", "F1shf1shh", "Zatara", "Prince349K", "Ramiz", "Vangmay", "Kush", "Partho"];
+export const FRIENDS = ["Cloud____________", "Parnika", "F1shf1shh", "Zatara", "Prince349K", "Ramiz", "Vangmay", "Kush", "Partho", "XDDarthVader"];
 
 export const COLORS = [
   { id: "red", label: "red", hex: "#C13206" },
