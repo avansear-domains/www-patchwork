@@ -33,7 +33,7 @@ function Tile({ on, label, onClick, children }: { on: boolean; label: string; on
       onClick={onClick}
       className={`flex cursor-pointer flex-col items-center gap-1 border p-1.5 text-xs transition-opacity hover:opacity-75 ${on ? "border-fg ring-1 ring-fg" : "border-fg/30"}`}
     >
-      <span className="block w-full bg-[#f6f3ee]">{children}</span>
+      <span className="block w-full">{children}</span>
       {label}
     </button>
   );
@@ -92,7 +92,7 @@ export function CharacterBuilder({ saved }: { saved: Record<string, Character> }
           </select>
         </label>
 
-        <div className="flex flex-col items-center gap-2 bg-[#f6f3ee] px-3 pt-4 pb-3 text-[#1a1a1a]">
+        <div className="flex flex-col items-center gap-2 px-3 pt-4 pb-3">
           <NameTag name={name || "your name"} dim={!name} />
           <CharacterArt character={c} label="your character" className="w-full" />
         </div>
