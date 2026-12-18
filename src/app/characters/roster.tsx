@@ -1,5 +1,5 @@
 // The top of /characters: one slot per name. Picked characters show up under their name tag;
-// people who haven't picked yet get an empty dashed spot.
+// people who haven't picked yet get an empty dashed spot. Picked ones come first, five to a row.
 import { CharacterArt } from "@/components/character-art";
 import { BODY, VIEWBOX } from "@/lib/character-art";
 import type { Character } from "@/lib/characters";
@@ -9,8 +9,8 @@ const CARD = "flex flex-col items-center gap-2 px-3 pt-4 pb-3";
 
 export function Roster({ names, saved }: { names: string[]; saved: Record<string, Character> }) {
   return (
-    <ul className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-4">
-      {names.map((name) => {
+    <ul className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+      {[...names.filter((n) => saved[n]), ...names.filter((n) => !saved[n])].map((name) => {
         const c = saved[name];
         return (
           <li key={name} className={`${CARD} ${c ? "" : "border border-dashed border-fg/40"}`}>
