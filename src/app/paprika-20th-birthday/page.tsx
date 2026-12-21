@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function HappyBirthday() {
   return (
     <main className="page flex flex-col gap-10 pt-6 pb-16">
-      <article className="flex max-w-2xl flex-col gap-5 text-[17px] leading-relaxed">
+      <article className="flex flex-col gap-5 text-[17px] leading-relaxed">
         <p>
           mannnnnnnnnnnnnnnnnnnnnnnnnn
           <br />
