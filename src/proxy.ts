@@ -10,7 +10,14 @@ let links: { at: number; list: ShortLink[] } | undefined;
 
 export async function proxy(req: NextRequest) {
   const slug = req.nextUrl.pathname.slice(1).toLowerCase(); // saved slugs are lowercase; /Insta works too
-  if (!LINK_SLUG_RE.test(slug) || RESERVED.has(slug)) return NextResponse.next();
+  if (!LINK_SLUG_RE.test(slug)) return NextResponse.next();
+  if (RESERVED.has(slug)) {
+    // a site page typed with capitals (/Paprika-20th-Birthday) goes to its lowercase address
+    if (req.nextUrl.pathname === `/${slug}`) return NextResponse.next();
+    const url = req.nextUrl.clone();
+    url.pathname = `/${slug}`;
+    return NextResponse.redirect(url, 308);
+  }
   if (!links || Date.now() - links.at > 60_000) links = { at: Date.now(), list: await readLinks() };
   const link = links.list.find((l) => l.slug === slug);
   if (!link) return NextResponse.next();
