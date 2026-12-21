@@ -10,7 +10,8 @@ export const LINK_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const key = () => `redirects/${createHmac("sha256", process.env.AVAN_KEY ?? "").update("redirects").digest("hex").slice(0, 32)}.json`;
 
-export const getLinks = cache(async (): Promise<ShortLink[]> => {
+// Uncached read, for src/proxy.ts (which runs outside React, so it can't use cache()).
+export async function readLinks(): Promise<ShortLink[]> {
   if (!process.env.AVAN_KEY) return [];
   try {
     const raw = await getText(key());
@@ -19,7 +20,9 @@ export const getLinks = cache(async (): Promise<ShortLink[]> => {
     console.error("redirects:", e);
     return [];
   }
-});
+}
+
+export const getLinks = cache(readLinks);
 
 export async function writeLinks(links: ShortLink[]) {
   await putText(key(), JSON.stringify(links, null, 2));
